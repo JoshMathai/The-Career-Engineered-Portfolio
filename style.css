@@ -11,7 +11,7 @@ scroll-padding-top:24px}
 body{margin:0;
 background:var(--bg);
 color:var(--text);
-font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+font:1rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 a{color:inherit;
 text-underline-offset:5px}
 a:hover{text-decoration-thickness:2px}
@@ -55,7 +55,10 @@ flex-wrap:wrap;
 align-items:center;
 gap:14px 24px;
 font-size:12px}
-.site-nav a{text-decoration:none;
+.site-nav a{display:inline-flex;
+align-items:center;
+min-height:44px;
+text-decoration:none;
 color:var(--soft)}
 .site-nav a:hover{color:white;
 text-decoration:underline}
@@ -74,7 +77,10 @@ letter-spacing:.08em}
 .presentation-inner nav{display:flex;
 flex-wrap:wrap;
 gap:5px}
-.view-option{padding:7px 12px;
+.view-option{display:inline-flex;
+align-items:center;
+min-height:44px;
+padding:7px 12px;
 text-decoration:none;
 border:1px solid var(--line);
 color:var(--soft)}
@@ -93,7 +99,7 @@ font-size:12px;
 font-weight:700;
 color:var(--muted);
 margin-bottom:22px}
-.hero h1{font-size:clamp(50px,6vw,76px);
+.hero h1{font-size:clamp(3rem,6vw,4.75rem);
 font-weight:550;
 letter-spacing:-.065em;
 line-height:1.05;
@@ -174,6 +180,8 @@ grid-template-columns:repeat(2,minmax(0,1fr));
 gap:25px;
 align-items:start}
 .case-card{border:1px solid var(--line);
+border-radius:8px;
+background:linear-gradient(145deg,#121518,#0c0e10);
 padding:25px;
 min-width:0}
 .case-kicker{display:flex;
@@ -259,7 +267,9 @@ margin-bottom:6px}
 details{border-block:1px solid var(--line);
 padding:15px 0;
 margin:22px 0}
-summary{cursor:pointer;
+summary{min-height:44px;
+padding-block:10px;
+cursor:pointer;
 color:var(--text);
 font-size:12px;
 font-weight:600}
@@ -270,7 +280,7 @@ flex-wrap:wrap;
 gap:12px 20px;
 font-size:12px;
 font-weight:550}
-.case-card--group{grid-column:1/-1;
+.case-card--group{grid-column:auto;
 background:var(--panel)}
 .pending-link{font-size:12px;
 color:var(--muted);
@@ -290,7 +300,8 @@ border-top:1px solid var(--line)}
 .materials-grid{display:grid;
 grid-template-columns:repeat(3,minmax(0,1fr));
 gap:20px}
-.materials-grid>a{padding:22px;
+.materials-grid>a{border-radius:4px;
+padding:22px;
 border:1px solid var(--line);
 text-decoration:none;
 min-width:0}
@@ -343,7 +354,7 @@ font-size:12px}
 gap:35px;
 padding-top:65px}
 .layout-story .hero h1{font-family:Georgia,serif;
-font-size:clamp(60px,7vw,90px);
+font-size:clamp(2.75rem,7vw,5.625rem);
 font-weight:400;
 letter-spacing:-.055em}
 .layout-story .hero h1 span{font-family:system-ui,sans-serif;
@@ -396,7 +407,7 @@ padding-block:12px}
 .hero,.layout-story .hero{grid-template-columns:1fr;
 padding-block:45px;
 gap:35px}
-.hero h1{font-size:58px}
+.hero h1{font-size:clamp(2.5rem,12vw,3.625rem)}
 .hero h1 span{font-size:.46em}
 .hero-intro,.layout-story .hero-intro{font-size:16px}
 .hero-index{padding-top:15px}
@@ -427,8 +438,52 @@ border-bottom:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 }
 
-/* Readable text and controls for the browser-checked draft. */
+/* Shared readability and navigation improvements for both layouts. */
 .site-nav,.site-nav a,.view-option,.button,.case-kicker,.status,.hero-index small,.project-links,summary{font-size:0.875rem}
 .case-summary,.case-body,.layout-story .case-body,.section-top p:not(.eyebrow),.contact-strip p{font-size:1rem}
 .hero-meta,.pending-link,.muted,.materials-grid small{font-size:0.875rem}
 .hero-index>a{gap:0;padding-block:1.2rem}
+
+
+/* Project tools remain visible while the longer case-study notes are collapsed. */
+.project-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 18px}
+.project-tags li{border:1px solid var(--line);border-radius:4px;padding:3px 9px;font-size:.875rem;color:var(--soft)}
+.project-links{gap:8px 16px}
+.project-links a{display:inline-flex;align-items:center;min-height:44px}
+.hero-index>a:hover,.hero-index>a:focus-visible{background:var(--panel)}
+.status-pending{border-style:dashed;color:var(--muted)}
+.contact-email{display:inline-block;margin-top:12px;font-size:1rem;overflow-wrap:anywhere}
+.back-to-top{display:inline-flex;align-items:center;min-height:44px;margin-top:16px}
+.hero-actions .button{text-align:center;min-height:48px}
+.site-footer a,.hero-meta a{overflow-wrap:anywhere}
+@media(max-width:700px){
+  .site-nav{gap:0 18px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .button{width:100%}
+  .contact-strip .button{white-space:normal;max-width:100%;text-align:center}
+}
+
+
+/* The final checkpoint keeps the task, evidence, and honest review status together. */
+.handoff-section{padding-block:65px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.handoff-status{max-width:none;padding:20px;border:1px dashed #737d85;background:var(--panel);color:var(--soft)}
+.handoff-status strong{color:var(--text)}
+.handoff-links{display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:10px 28px}
+.handoff-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem}
+.handoff-grid,.handoff-notes{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px}
+.review-task,.review-record{min-width:0;border:1px solid var(--line);border-radius:8px;padding:26px}
+.review-task blockquote{margin:0 0 20px;padding-left:18px;border-left:2px solid var(--soft);color:var(--soft)}
+.review-task ol{padding-left:22px}
+.review-task li{padding-left:5px;margin-block:14px}
+.review-task a,.handoff-notes a{overflow-wrap:anywhere}
+.review-log{margin:0}
+.review-log>div{border-top:1px solid var(--line);padding-block:15px}
+.review-log dt{font-weight:650;color:var(--text)}
+.review-log dd{margin:6px 0 0;color:var(--muted)}
+.handoff-notes{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.handoff-notes p{color:var(--soft)}
+@media(max-width:700px){
+  .handoff-section{padding-block:40px}
+  .handoff-grid,.handoff-notes{grid-template-columns:1fr;gap:24px}
+  .review-task,.review-record{padding:20px}
+}

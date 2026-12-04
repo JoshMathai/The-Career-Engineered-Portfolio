@@ -6,6 +6,42 @@ Live Link: (https://joshmathai.github.io/The-Career-Engineered-Portfolio/)
 
 The Orchestration Log: The AI initially suggested adding a full framework/backend, which was unnecessary for a GitHub Pages deployment. I corrected the plan by switching to a lightweight static site (HTML/CSS) to keep hosting simple, fast, and secure while still meeting the assignment’s CTA and professionalism requirements.
 
+
+<a id="improve-and-hand-off"></a>
+## Improve and Hand Off
+
+Updated December 4, 2026 · IS218–003 · Due Sunday, December 6, 2026, 11:59 p.m. Eastern. Use the same links for the final demo on December 7 or 10.
+
+**Direct submission destination:** [Improve and Hand Off](https://joshmathai.github.io/The-Career-Engineered-Portfolio/#improve-and-hand-off). Publication verification is recorded below; the intended URL alone does not establish deployment.
+
+### Completed preparation
+
+- Kept the supplied résumé PDF, owner-supplied GitHub and LinkedIn profiles, project links, and repository links in both shared-template layouts.
+- Added an anchored handoff section containing the portfolio, repository, [actual local checks](portfolio/check-results.txt), check source, review task, and explicit issue/change/retry placeholders.
+- Featured the individual museum case study and retained the same team case study at `#group-project`. Josh deferred the team update on December 4; current team/app/repository/contribution evidence remains pending.
+- Paused Coin Dash at Josh’s request. Removed its featured case study and active-project navigation; preserved its historical research. A replacement topic has not been chosen.
+- Updated the existing [review issue template](.github/ISSUE_TEMPLATE/portfolio-review.md) to collect a real task, observation, useful change and reason, verification, and same-reviewer retry. No issue or peer feedback was fabricated.
+- Retained black styling and white actions, added the review layout, and made generation replace output files atomically after an interrupted file overwrite.
+
+### Review task and completion evidence
+
+Start on the portfolio home page. Find the team project, identify the part Josh built, and open the live site and his contribution in the repository. Then find the individual project, résumé, GitHub, LinkedIn, and contact. Report missing evidence rather than guessing. Watch without coaching, then swap roles.
+
+1. The classmate [opens a review issue](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/new?template=portfolio-review.md) with the task, device/browser, specific obstacle, and expected result.
+2. Josh chooses a useful change based on the observation, explains why, and links the actual change and check in that same issue.
+3. The same classmate retries the same task. Record the actual outcome and next step before closing a successful review.
+4. Replace the pending entries in the public handoff section with that real issue and its change/check links. Add current team evidence to the same case study as the team finishes.
+
+**Real review status:** classmate issue pending · observed obstacle pending · peer-driven change pending · verification of that change pending · same-task retry not run. The public repository issues API returned no issues on December 4. Preparation and AI-operated checks do not count as classmate observation or retry.
+
+### What I can explain
+
+The site uses HTML/CSS and GitHub Pages. Both layouts come from one content template; the generator hashes the stylesheet to refresh updated CSS. Structural checks compare the main text/links and resolve local assets and fragments. These checks support reliable navigation but do not establish reader understanding. The review task tests whether a reader can distinguish my contribution from the rest of the team’s work.
+
+### Validation and limits
+
+Shared-template, portfolio-content/evidence links, and local-target checks passed on December 4; see [recorded output](portfolio/check-results.txt). Museum live-site and repository HTTP requests returned 200 on December 4; this checks reachability only. LinkedIn content has not been independently verified. Local browser checks on December 4: the direct handoff URL focused its section; Enter on the handoff navigation and Back to top focused the expected section and heading. The main layout fit 1280px and 390px viewports; the alternate layout fit 390px. The handoff changed from two columns to one at phone width. These are sampled AI-operated checks, not a full accessibility audit. Publication is not yet verified for this revision. Team contribution and real review/retry remain pending. Keep the full career reflection and private career details in Canvas.
+
 ## Portfolio Plan record
 
 Updated November 10, 2026 · IS218–003 · Plan due November 12, 2026, 2:30 p.m. Eastern.
@@ -192,3 +228,12 @@ Changed / Replaced Synthetic Log Lab with Coin Dash: rules, two concepts, audien
 Checked / Original technical sources, local site references, a 5,000-layout fairness model, and published files matching source after successful Pages deployment. Engine/gameplay/account/browser and partner checks not run.
 
 Next / Build the greybox, test the ten-second rule and browser export, and complete real partner feedback and retry.
+
+
+## December 4, 2026 — Portfolio navigation and readability
+
+Improved both portfolio layouts through the shared template: direct résumé and contact navigation, a GitHub hero action, visible project tool labels, dated November 18 evidence notes, a direct contact email, and a back-to-top link. Refined card styling, responsive headings, and mobile actions while retaining the black theme, white buttons, and existing project status statements.
+
+Validation: shared-template generation, identical main content/links, and local HTML/asset/fragment checks passed (four pages, 74 local references). Local HTTP preview returned 200. AI-operated browser checks found document width equal to viewport width in both layouts at 319px and 1280px. At 319px, sampled navigation, layout, hero, and project links measured at least 44px tall. Contact navigation focused the contact section; both layout links reached the selected presentation. These are sampled browser checks, not a full accessibility audit or peer review. The back-to-top link passed structural target checking, but its browser activation was not verified because the browser click failed after restoring the viewport.
+
+Changes are local and have not been published. Historical project results retain their original observation dates; no new gameplay, group contribution, external source verification, or peer feedback is claimed.

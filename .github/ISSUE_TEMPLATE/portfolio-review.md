@@ -1,27 +1,36 @@
 ---
-name: Portfolio draft task review
-about: Compare the two layouts and record real task feedback, change, and retry
+name: Portfolio Improve and Hand Off review
+about: Record a classmate's actual task, useful change, verification, and same-task retry
 title: 'Portfolio review: '
 labels: ''
 assignees: ''
 ---
 
 ## Reviewer and actual task
-Reviewer handle, date, page URL, device/browser:
-Try without owner coaching: find Coin Dash and explain its current status; find the group contribution or what is missing; open project evidence, résumé, GitHub, LinkedIn, and contact. Repeat the same task in A and B.
+Reviewer GitHub handle and date:
+Portfolio URL:
+Device/browser:
 
-## Specific observation
-Task attempted:
+Try without owner coaching: start at the portfolio home page; find the team project, identify the part Josh built, and open its live site and his contribution in the repository. Then find the individual project, résumé, GitHub, LinkedIn, and contact. Report missing evidence rather than guessing. The team case study may still be awaiting its current evidence.
+
+Task actually attempted (keep this exact task for the retry):
+
+## What the owner observed
 Expected result:
-Actual result and exact page/section:
-Which layout made the evidence easier to find, and why:
+Actual action/obstacle and exact page, link, or section:
+What the reviewer expected to find there:
 
-## Owner decision
-Implement, investigate, defer, or decline, with reason:
-Accepted documentation/code change permalink:
-Verification performed and actual result:
+## Owner response and useful change
+Decision (implement / investigate / defer / decline) and why:
+What changed because of the observation:
+Commit, code, or pull-request permalink:
+What was checked and the actual result:
+Relevant issue/test or recorded-check link:
 
 ## Same reviewer's retry
-Reviewer, date, affected task:
-Actual retry result:
-Close only when the affected task succeeds; otherwise keep open with a next step. AI critique does not count as real peer feedback. Keep private reflection and eligibility circumstances out of the issue.
+Reviewer and date:
+Repeat the exact task recorded above, without coaching.
+Actual retry outcome and evidence:
+Remaining obstacle or next step:
+
+Leave this issue open until the retry is recorded and the task succeeds; if it does not, record the next step. Do not fill in observations or results before they happen. AI critique and automated checks are not classmate feedback. Keep private career details and the full reflection in Canvas.
