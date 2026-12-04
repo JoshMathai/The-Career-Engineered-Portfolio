@@ -25,7 +25,7 @@ Updated December 4, 2026 · IS218–003 · Due Sunday, December 6, 2026, 11:59 p
 
 ### Review task and completion evidence
 
-Start on the portfolio home page. Find the team project, identify the part Josh built, and open the live site and his contribution in the repository. Then find the individual project, résumé, GitHub, LinkedIn, and contact. Report missing evidence rather than guessing. Watch without coaching, then swap roles.
+Start on the portfolio home page. Find the individual museum project, explain Josh’s role, and open the exhibit and its repository. Then find the résumé, GitHub, LinkedIn, and contact. Report missing evidence rather than guessing. Watch without coaching, then swap roles. This task can run now, independently of the deferred team update. After team evidence is added, use a separate task to find Josh’s specific team contribution and its code link.
 
 1. The classmate [opens a review issue](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/new?template=portfolio-review.md) with the task, device/browser, specific obstacle, and expected result.
 2. Josh chooses a useful change based on the observation, explains why, and links the actual change and check in that same issue.
@@ -36,7 +36,7 @@ Start on the portfolio home page. Find the team project, identify the part Josh 
 
 ### What I can explain
 
-The site uses HTML/CSS and GitHub Pages. Both layouts come from one content template; the generator hashes the stylesheet to refresh updated CSS. Structural checks compare the main text/links and resolve local assets and fragments. These checks support reliable navigation but do not establish reader understanding. The review task tests whether a reader can distinguish my contribution from the rest of the team’s work.
+The site uses HTML/CSS and GitHub Pages. Both layouts come from one content template; the generator hashes the stylesheet to refresh updated CSS. Structural checks compare the main text/links and resolve local assets and fragments. These checks support reliable navigation but do not establish reader understanding. The current review task tests whether a reader can find the individual work, understand my role, and reach the professional materials. A later team task can test whether a reader can distinguish my contribution from the rest of the team’s work.
 
 ### Validation and limits
 

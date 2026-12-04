@@ -11,7 +11,7 @@ Reviewer GitHub handle and date:
 Portfolio URL:
 Device/browser:
 
-Try without owner coaching: start at the portfolio home page; find the team project, identify the part Josh built, and open its live site and his contribution in the repository. Then find the individual project, résumé, GitHub, LinkedIn, and contact. Report missing evidence rather than guessing. The team case study may still be awaiting its current evidence.
+Try without owner coaching: start at the portfolio home page; find the individual museum project, explain Josh’s role, and open the exhibit and its repository. Then find the résumé, GitHub, LinkedIn, and contact. Report missing evidence rather than guessing. This task can run before the team update. Once team evidence is available, a separate task can ask the reviewer to identify Josh’s team contribution and open its code link.
 
 Task actually attempted (keep this exact task for the retry):
 
