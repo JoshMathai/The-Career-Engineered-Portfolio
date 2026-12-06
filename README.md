@@ -43,8 +43,35 @@ The site uses HTML/CSS and GitHub Pages. Both layouts come from one content temp
 Shared-template, portfolio-content/evidence links, and local-target checks passed on December 4; see [recorded output](portfolio/check-results.txt). Museum live-site and repository HTTP requests returned 200 on December 4; this checks reachability only. LinkedIn content has not been independently verified. Local browser checks on December 4: the direct handoff URL focused its section; Enter on the handoff navigation and Back to top focused the expected section and heading. The main layout fit 1280px and 390px viewports; the alternate layout fit 390px. The handoff changed from two columns to one at phone width. These are sampled AI-operated checks, not a full accessibility audit. Publication observed December 4: the canonical home page and both presentation pages, stylesheet, check output, and résumé returned successfully and matched the local files byte-for-byte. [Checkpoint implementation](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/28f916c) · [independent reviewer-task revision](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/2d99ce1) · [successful Pages deployment](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47419893520). The canonical home contains the `improve-and-hand-off` section target. Team contribution and real review/retry remain pending. Keep the full career reflection and private career details in Canvas.
 
 
+<a id="creative-improve-and-hand-off"></a>
+## Creative Project — Improve and Hand Off
+
+Updated December 6, 2026. This account version supersedes the earlier static-only prototype records below.
+
+**Direct submission link:** [DevDesk Improve and Hand Off](https://joshmathai.github.io/The-Career-Engineered-Portfolio/devdesk/handoff.html#improve-and-hand-off).
+
+### What changed and why
+
+The new checkpoint explicitly asks for sign-in, private history, account updates, and finding the same result after signing out and back in. Added a locally runnable Flask/SQLite account app around the existing simulated workspace. Registration, password hashing, authentication, account-owned saved records, display-name/password updates, and sign-out are real. The assistant and sample services remain simulations; no AI key is needed.
+
+[Follow the setup steps](devdesk/server/README.md), then open http://127.0.0.1:5001/. The public GitHub Pages app remains a static demo with browser-local notes. It does not run the Python server. No public backend hosting has been configured. Local SQLite history persists in `~/.devdesk-data/` across server restarts.
+
+### Reviewer task and actual peer status
+
+Create an account and sign in. Investigate the task-list incident, ask why it fails, preview/simulate a fix, and save a named investigation with a note. Sign out and back in, then reopen the same result. Update your display name with your current password and verify that history remains. Use a second account to check private history. Try without coaching, then swap roles.
+
+Use the [creative review issue template](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/new?template=programming-review.md). **Pending:** real classmate issue/obstacle, an improvement chosen from that observation, its change/check links, and the same reviewer's repeat of the same task. The account implementation is owner-directed, not fabricated peer feedback. The existing museum portfolio issue is separate.
+
+### Checks and explanation
+
+Twelve automated tests passed locally with real CSRF protection enabled: authentication, save/sign-out/sign-in persistence, two-account ownership separation, restart persistence, account updates, password-change session invalidation, stale-save rejection, validation, escaping, and asset boundaries. Local browser checks passed registration, sign-in, investigation save, sign-out/sign-in recovery, display-name update retaining history, and the static demo save adapter. [Exact recorded checks and limits](devdesk/checks.txt) · [test source](devdesk/server/tests/test_accounts.py) · [CI workflow/results](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/workflows/devdesk-checks.yml).
+
+A small functional Strategy selects browser-local or account-backed persistence behind the same save boundary. The server determines ownership from the signed-in session and uses a version check to reject stale writes. Josh chose the concept and scope; Codex assisted implementation, scenarios, tests, and documentation. Tests verify specific behavior, not every AI-generated claim or a full security audit.
+
+[Creative research](programming-research/index.html) stays separate from [career research](research/index.html). Keep the full career reflection in private Canvas. Public backend hosting, live AI, project connectors, and real code execution remain unimplemented. Reuse the handoff URL for the December 7 or 10 demo after adding real peer evidence.
+
 <a id="devdesk-prototype"></a>
-## DevDesk — current creative project, first prototype
+## DevDesk — historical first prototype
 
 Updated December 6, 2026. Josh selected a development dashboard to replace Coin Dash and requested a very basic first version for partner review. **DevDesk** is the working name. This supersedes the earlier Coin Dash direction; it is not the final application draft.
 
@@ -70,7 +97,7 @@ Use the in-app **Partner review** tab and [creative-project issue template](http
 
 JavaScript syntax, shared portfolio generation/content links, and local HTML assets/fragments passed. Local browser checks exercised both sample fixes, save/reopen/refresh, note export, reset preserving saved notes, unsupported-question limits, Enter navigation, and document widths at 320px and 1440px. See [exact scope and limits](devdesk/checks.txt). Publication observed December 6: both portfolio layouts, the DevDesk HTML/JavaScript/CSS/check log, the new project plan, and the Coin Dash archive returned successfully and matched the pushed files byte-for-byte. [Implementation commit](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/a62d94e) · [successful Pages deployment](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47694043336).
 
-### Later draft — still unimplemented
+### Later draft — planned at the first-prototype checkpoint
 
 Choose a genuine AI workflow and provider; define minimal project input; build authentication, owned records and private history on a backend; add account maintenance and sign-out; test user isolation, failures, and persistence. Decide separately whether to add approved real edits or commands. Keep the first live AI workflow small rather than promising unrestricted project control.
 

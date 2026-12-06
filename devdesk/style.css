@@ -30,3 +30,6 @@ dialog{color:#dbe8fc;background:linear-gradient(140deg,#17263b,#15192f);border:1
 .filename,.tag,.label,.pill,.small,.version,.project small,.sidebar-footer,.flow-strip span,.command-trigger kbd,.map-node small{font-size:.75rem}
 .hero-kicker{font-size:.75rem}.flow-strip b{font-size:.875rem}
 @media(max-width:700px){.nav-button{font-size:.8rem}.demo-note{font-size:.875rem}.flow-strip b{font-size:.75rem}.hero-kicker{font-size:.65rem}.incident-actions{align-items:stretch}.incident-actions .pill{align-self:center}.panel-heading{gap:8px}.assistant .pill{font-size:.75rem}}
+
+/* The account-backed local app shares the same interface and visual system. */
+.account-main{max-width:900px;margin:auto;padding:55px 24px}.auth-card{max-width:600px}.auth-card h2{margin-bottom:14px}.auth-card label{margin-top:16px}.auth-card form>.primary{margin-top:18px}.inline-form{display:inline-flex;margin:0}.inline-form input[type=hidden]{display:none}.account-name{font-size:.875rem;color:#bce6fb;max-width:150px;overflow-wrap:anywhere}.account-flash{padding:15px 18px;border:1px solid #3c6d77;border-radius:8px;background:#14383a;color:#c6f6e7}.account-flash.error{border-color:#875046;background:#45242b;color:#ffd0c2}.account-mode .top-links{flex-wrap:wrap}.account-mode .command-trigger kbd{display:none}

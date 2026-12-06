@@ -1,3 +1,33 @@
+DevDesk account version — December 6, 2026 (supersedes static-only limits below)
+
+PASS — python -m pytest devdesk/server/tests -q: 12 tests passed locally (final run: 24.29s).
+Coverage: registration/sign-in; save/sign-out/sign-in recovery; account ownership separation;
+restart persistence; update/delete/restore; optimistic concurrency conflicts; authentication
+and CSRF rejection; account-name/password updates; invalidation of other password sessions;
+validation; scrypt password hashing; escaped display names; cookie/header and asset boundaries.
+PASS — node --check devdesk/app.js.
+PASS — shared portfolio generator, content checker, and local-target/fragment checker.
+CI — workflow added at .github/workflows/devdesk-checks.yml. Actual run status is available
+at https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/workflows/devdesk-checks.yml
+
+Local AI-operated browser checks (not real classmate observations):
+PASS — registered a test account and signed in to the account-backed workspace.
+PASS — asked about the route incident, previewed/simulated the fix, saved title and notes.
+PASS — signed out, signed back in, and found the same named investigation.
+PASS — updated display name with current password; saved history remained available.
+PASS — account workspace document width matched the 319px viewport.
+PASS — handoff direct anchor rendered, and document width matched the 1280px viewport.
+PASS — static demo still saved a named investigation and showed it in Saved investigations.
+Password changes, second-account privacy, and restart persistence were checked by automated
+tests, not by these browser interactions. No public backend deployment has been tested.
+
+LIMITS — real peer issue, observation-driven improvement, and same-reviewer retry remain
+pending. Public GitHub Pages is the static demo; run the local Python server for accounts.
+AI responses, sample services, and simulated fixes are not real provider calls or execution.
+No email verification/recovery, full accessibility audit, or security audit is claimed.
+
+Historical static-demo checks follow; their no-backend limits describe those earlier builds.
+
 DevDesk v0.1 — observed checks, December 6, 2026
 
 PASS — node --check devdesk/app.js: JavaScript syntax.

@@ -1,0 +1,9 @@
+.devdesk-venv/
+.devdesk-data/
+__pycache__/
+.pytest_cache/
+.env
+.env.local
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal

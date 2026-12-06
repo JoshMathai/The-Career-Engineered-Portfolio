@@ -1,31 +1,34 @@
 ---
 name: DevDesk creative project review
-about: Try the prototype, record an observed obstacle, then verify a useful change
+about: Test the account workflow, record an observed obstacle, then retry a useful change
 title: 'DevDesk review: '
 labels: ''
 assignees: ''
 ---
 
-## Reviewer and task
+## Real reviewer and task
 Reviewer handle, date, browser/device:
-Prototype URL: https://joshmathai.github.io/The-Career-Engineered-Portfolio/devdesk/
+App installation or URL:
+Setup: https://github.com/JoshMathai/The-Career-Engineered-Portfolio/blob/main/devdesk/server/README.md
+Handoff: https://joshmathai.github.io/The-Career-Engineered-Portfolio/devdesk/handoff.html#improve-and-hand-off
 
-Without coaching: inspect the task-list incident, identify the mismatch from the four panels, ask why it fails, preview and simulate a fix, save a named investigation with a note, and reopen it from Saved investigations. Refresh and check the saved note. Try the profile incident and explain the demo's limits.
+Without coaching: register and sign in to the account app, investigate the task-list incident, preview/simulate a fix, save a named note, sign out, sign back in, and find the same record. Update your display name using your current password and confirm your saved history remains. Use a second account to check separate history. The static browser-only demo does not perform this account workflow.
 
-Task actually attempted (repeat this exact task on retry):
+Exact task attempted (repeat this task on retry):
 Expected result:
 Observed action/obstacle and exact screen/control:
 Suggested improvement:
 
 ## Owner response
 Decision and reason:
-Actual useful change:
+Actual useful change based on the observation:
 Commit/code link:
 Check performed and actual result:
+CI/test link:
 
 ## Same reviewer retry
 Reviewer and date:
 Same task attempted:
 Actual outcome and remaining next step:
 
-Leave open until the real retry succeeds. Do not invent feedback or treat automated checks as a human review. This prototype uses sample data and predefined explanations; accounts, cloud persistence, live AI, and project connections are not implemented. Keep private details and credentials out of the issue.
+Leave open until the real retry succeeds. Do not invent feedback or count automated checks as human observation. Assistant outputs, logs, service panels, and code fixes are simulated; the account app's authentication and owned history are real. Keep credentials, private details, and career reflection out of this issue.

@@ -12,6 +12,6 @@ PASS: direct handoff section, recorded checks, review issue template, and team-c
 Limit: structural checks do not establish browser behavior or real peer review.
 
 $ python3 scripts/check_site.py
-PASS: 6 HTML pages; 120 local targets/fragments; unique IDs;
+PASS: 7 HTML pages; 136 local targets/fragments; unique IDs;
 one H1 per page; language/viewport metadata; résumé PDF signature.
 Limit: does not test external links, visual layout, PDF readability, or keyboard behavior.

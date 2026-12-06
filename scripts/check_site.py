@@ -28,6 +28,8 @@ class Page(HTMLParser):
 root = Path(__file__).resolve().parents[1]
 pages = {}
 for path in root.rglob("*.html"):
+    if any(part.startswith(".") for part in path.relative_to(root).parts):
+        continue
     page = Page()
     page.feed(path.read_text())
     assert len(page.ids) == len(set(page.ids)), f"Duplicate IDs: {path}"

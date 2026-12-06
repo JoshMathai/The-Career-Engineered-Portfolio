@@ -19,15 +19,60 @@ let currentRecordId = null;
 let dirty = false;
 let records = [];
 let storageAvailable = true;
+const accountMode = document.body.dataset.storage === 'account';
+let recordsVersion = 0;
+let saving = false;
+let accountReady = !accountMode;
+let storageError = '';
 function validateRecord(r) { return r && typeof r.id === 'string' && typeof r.title === 'string' && Object.hasOwn(scenarios, r.scenario) && typeof r.note === 'string' && typeof r.answer === 'string' && typeof r.savedAt === 'string' && typeof r.simulated === 'boolean'; }
 try {
-  const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const stored = accountMode ? [] : JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
   if (!Array.isArray(stored) || !stored.every(validateRecord)) throw new Error('Invalid saved data');
   records = stored;
 } catch { storageAvailable = false; }
-function persist() {
+async function persistAccount() {
+    if (!accountReady) { storageError = 'Your account history has not loaded. Reload or sign in again before saving.'; return false; }
+    if (saving) { storageError = 'A save is already in progress.'; return false; }
+    saving = true;
+    const fields = [...document.querySelectorAll('#save-form input, #save-form textarea, #save-form button')];
+    fields.forEach(field => field.disabled = true);
+    try {
+      const response = await fetch('/api/devdesk/records', {method:'PUT',headers:{'Content-Type':'application/json','X-CSRFToken':document.querySelector('meta[name="csrf-token"]').content},body:JSON.stringify({records,version:recordsVersion})});
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Could not save your account history.');
+      recordsVersion = result.version; storageAvailable = true; storageError = ''; return true;
+    } catch (error) {
+      storageAvailable = false; storageError = error.message || 'Connection failed. Your account was not updated.'; return false;
+    } finally { saving = false; fields.forEach(field => field.disabled = false); }
+}
+async function persistBrowser() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); storageAvailable = true; return true; }
   catch { storageAvailable = false; return false; }
+}
+const persistStrategy = accountMode ? persistAccount : persistBrowser;
+async function persist() { return persistStrategy(); }
+async function loadAccountHistory() {
+  document.body.classList.add('account-mode');
+  $('#save-form button[type="submit"]').textContent = 'Save to account';
+  $('#save-form button[type="submit"]').disabled = true;
+  $('#storage-description').textContent = 'Stored on this DevDesk server under your signed-in account.';
+  $('#account-review-context').textContent = 'You are using the account-backed app. Complete the sign-in, save, sign-out, and sign-in task here; the service panels and assistant are still simulated.';
+  $('#saved-description').textContent = 'Your account-owned investigations. Sign out and sign back in to find them again.';
+  try {
+    const response = await fetch('/api/devdesk/records');
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not load your account.');
+    if (!Array.isArray(result.records) || !result.records.every(validateRecord)) throw new Error('Saved account data could not be read.');
+    records = result.records; recordsVersion = result.version; accountReady = true; storageAvailable = true;
+    $('#save-form button[type="submit"]').disabled = false;
+    $('#save-status').textContent = 'Account history loaded. New notes will be saved to your account.';
+    renderScenario(); if (!$('#saved-view').hidden) renderSaved();
+  } catch (error) {
+    storageAvailable = false; storageError = error.message;
+    $('#save-status').textContent = storageError + ' Reload or sign in again before saving.';
+    $('#storage-description').textContent = 'Account history is unavailable. No browser-local fallback is used in account mode.';
+    renderSaved();
+  }
 }
 function showView(name) {
   if (!['workspace', 'saved', 'review'].includes(name)) return;
@@ -98,7 +143,7 @@ function ask(question) {
 function renderSaved() {
   $('#saved-list').replaceChildren(); $('#saved-count').textContent = records.length;
   $('#storage-warning').hidden = storageAvailable;
-  $('#storage-warning').textContent = 'Browser storage could not be read or written. Notes may be available only in this open tab. Export a note to keep a copy.';
+  $('#storage-warning').textContent = accountMode ? storageError || 'Account history is unavailable. Reload and try again.' : 'Browser storage could not be read or written. Notes may be available only in this open tab. Export a note to keep a copy.';
   if (!records.length) {
     const empty = document.createElement('div'); empty.className = 'empty-state';
     const title = document.createElement('h3'); title.textContent = 'Your first investigation starts here.';
@@ -117,12 +162,13 @@ function renderSaved() {
     const meta = document.createElement('p'); meta.textContent = scenarios[record.scenario].title + ' · ' + (record.simulated ? 'Fix simulated' : 'Investigating') + ' · ' + new Date(record.savedAt).toLocaleString();
     const note = document.createElement('p'); note.textContent = record.note || 'No notes added.';
     const actions = document.createElement('div'); actions.className = 'saved-actions';
-    for (const [label, action] of [['Reopen', () => reopen(record)], ['Export note', () => exportRecord(record)], ['Delete saved note', () => {
+    for (const [label, action] of [['Reopen', () => reopen(record)], ['Export note', () => exportRecord(record)], ['Delete saved note', async () => {
+      if (saving || !accountReady) return;
       const previous = records; records = records.filter(r => r.id !== record.id);
-      if (!persist()) { records = previous; $('#saved-status').textContent = 'Could not delete from browser storage. Your note has been kept.'; return; }
+      if (!await persist()) { records = previous; $('#saved-status').textContent = accountMode ? storageError : 'Could not delete from browser storage. Your note has been kept.'; return; }
       if (currentRecordId === record.id) { currentRecordId = null; dirty = true; }
       renderSaved(); $('#saved-status').replaceChildren(document.createTextNode('Saved note deleted. '));
-      const undo = document.createElement('button'); undo.className = 'secondary'; undo.textContent = 'Undo delete'; undo.onclick = () => { records = previous; if (!persist()) { records = previous.filter(r => r.id !== record.id); $('#saved-status').textContent = 'Could not restore the note to browser storage.'; return; } renderSaved(); $('#saved-status').textContent = 'Saved note restored.'; }; $('#saved-status').append(undo);
+      const undo = document.createElement('button'); undo.className = 'secondary'; undo.textContent = 'Undo delete'; undo.onclick = async () => { if (saving) return; records = previous; if (!await persist()) { records = previous.filter(r => r.id !== record.id); $('#saved-status').textContent = accountMode ? storageError : 'Could not restore the note to browser storage.'; return; } renderSaved(); $('#saved-status').textContent = 'Saved note restored.'; }; $('#saved-status').append(undo);
     }]]) { const button = document.createElement('button'); button.className = 'secondary'; button.textContent = label; button.setAttribute('aria-label', label + ': ' + record.title); button.onclick = action; actions.append(button); }
     card.append(badge, h, meta, note, actions); $('#saved-list').append(card);
   });
@@ -149,18 +195,22 @@ document.querySelectorAll('[data-question]').forEach(button => button.onclick = 
 $('#preview-fix').setAttribute('aria-expanded', 'false'); $('#preview-fix').setAttribute('aria-controls', 'fix-preview');
 $('#preview-fix').onclick = () => { $('#fix-preview').hidden = !$('#fix-preview').hidden; $('#preview-fix').setAttribute('aria-expanded', String(!$('#fix-preview').hidden)); updateFlow(); };
 $('#simulate').onclick = () => { simulated = true; dirty = true; renderScenario(); setAnswer('Sample fix simulated', 'The displayed frontend, backend, and logs now show the proposed successful sample state. No code or database was executed or changed.'); lastAnswer = scenarios[scenario].fix; updateFlow(); };
-$('#save-form').onsubmit = event => {
+$('#save-form').onsubmit = async event => {
+  if (saving || !accountReady) { event.preventDefault(); return; }
   event.preventDefault(); const title = $('#investigation-title').value.trim();
   if (!title) { $('#save-status').textContent = 'Enter a name for this investigation.'; $('#investigation-title').focus(); return; }
+  const previousRecords = [...records]; const previousId = currentRecordId;
   const id = currentRecordId || String(Date.now()) + '-' + Math.random().toString(36).slice(2);
   const record = {id, title, scenario, simulated, answer: lastAnswer, note: $('#note').value.trim(), savedAt: new Date().toISOString()};
   const index = records.findIndex(item => item.id === id);
   if (index === -1) records.unshift(record); else records[index] = record;
   currentRecordId = id; dirty = false;
-  const stored = persist(); $('#saved-count').textContent = records.length;
-  $('#save-status').textContent = stored ? (index === -1 ? 'Saved. Open Saved investigations to revisit it.' : 'Investigation updated. Your latest notes are saved.') : 'Kept in this tab only: browser storage is unavailable. Export your note from Saved investigations before closing.';
+  const stored = await persist();
+  if (!stored && accountMode) { records = previousRecords; currentRecordId = previousId; dirty = true; }
+  $('#saved-count').textContent = records.length;
+  $('#save-status').textContent = stored ? (index === -1 ? 'Saved. Open Saved investigations to revisit it.' : 'Investigation updated. Your latest notes are saved.') : accountMode ? storageError : 'Kept in this tab only: browser storage is unavailable. Export your note from Saved investigations before closing.';
   updateFlow();
-  toast(stored ? 'Investigation ' + (index === -1 ? 'saved' : 'updated') : 'Note kept in this tab only');
+  toast(stored ? 'Investigation ' + (index === -1 ? 'saved' : 'updated') : accountMode ? 'Account save failed. Your inputs are still here.' : 'Note kept in this tab only');
 };
 function updateFlow() {
   const current = currentRecordId && !dirty ? 'save' : simulated || !$('#fix-preview').hidden ? 'simulate' : lastAnswer ? 'explain' : 'inspect';
@@ -182,3 +232,5 @@ document.querySelectorAll('[data-command]').forEach(button => button.onclick = (
 window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
 renderScenario();
 if (['saved', 'review'].includes(location.hash.slice(1))) showView(location.hash.slice(1));
+
+if (accountMode) loadAccountHistory();
