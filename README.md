@@ -74,6 +74,21 @@ JavaScript syntax, shared portfolio generation/content links, and local HTML ass
 
 Choose a genuine AI workflow and provider; define minimal project input; build authentication, owned records and private history on a backend; add account maintenance and sign-out; test user isolation, failures, and persistence. Decide separately whether to add approved real edits or commands. Keep the first live AI workflow small rather than promising unrestricted project control.
 
+
+### December 6 — complete futuristic demo scope
+
+Josh clarified that a finished, good-looking futuristic demo is sufficient; live API-backed behavior is not required for this version. No API key was created and no server was deployed. The untracked, unfinished backend draft was moved out of the repository; it is not part of the published demo.
+
+Refined DevDesk into a dark command center with cyan/violet accents, a stack diagram, and an Inspect → Explain → Simulate → Save progress strip. Added quick actions (Ctrl/Cmd K, Escape to close), saved-note search/status filters, editing an existing investigation without duplication, export of the current context snapshot, and local deletion with Undo. Earlier saved records remain compatible.
+
+**Review:** use the existing five-step task: select the task-list incident, ask why it fails, preview/simulate a change, save a note, reopen it, then refresh. Ask the partner to report the first confusing action through the in-app review link. A short email task was drafted for Josh; no email or separate GitHub review request was sent.
+
+**Checks:** local browser retry covered both sample fixes, saving/updating with unchanged record count, search, empty filtered results, delete/Undo, refresh persistence, dialog actions and keyboard open/close, and layout widths of 320/1280/1440px. The Copy logs success notice appeared; clipboard contents were not independently confirmed through the browser tool. Export and publication results are recorded in the check log. These remain AI-operated checks, not real classmate feedback.
+
+**Limits:** sample services and simulated AI are labeled in the workspace. No genuine model, cloud account system, connected repository, database execution, or real code repair is claimed. The existing museum-role review, team details, and a real DevDesk review/retry remain on the missing-evidence list.
+
+Publication of this redesigned demo is pending verification.
+
 ### Missing information and evidence to keep track of
 
 - Current group project name, purpose, live app, shared repository, Josh's contribution, and supporting screenshot/code/issue/test links. Josh deferred this update.

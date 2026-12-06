@@ -15,6 +15,8 @@ const scenarios = {
 let scenario = 'route';
 let simulated = false;
 let lastAnswer = '';
+let currentRecordId = null;
+let dirty = false;
 let records = [];
 let storageAvailable = true;
 function validateRecord(r) { return r && typeof r.id === 'string' && typeof r.title === 'string' && Object.hasOwn(scenarios, r.scenario) && typeof r.note === 'string' && typeof r.answer === 'string' && typeof r.savedAt === 'string' && typeof r.simulated === 'boolean'; }
@@ -28,6 +30,8 @@ function persist() {
   catch { storageAvailable = false; return false; }
 }
 function showView(name) {
+  if (!['workspace', 'saved', 'review'].includes(name)) return;
+  history.replaceState(null, '', '#' + name);
   for (const id of ['workspace', 'saved', 'review']) $('#' + id + '-view').hidden = id !== name;
   document.querySelectorAll('[data-view]').forEach(button => {
     const active = button.dataset.view === name;
@@ -43,6 +47,7 @@ function setAnswer(title, content) {
   const label = document.createElement('p'); label.className = 'label'; label.textContent = title;
   const text = document.createElement('p'); text.textContent = content;
   $('#answer').append(label, text);
+  updateFlow();
 }
 function renderScenario() {
   const data = scenarios[scenario];
@@ -54,6 +59,7 @@ function renderScenario() {
   const name = document.createElement('strong'); name.textContent = scenario === 'route' ? 'Taskboard / My tasks' : 'Taskboard / My profile';
   const state = document.createElement('p'); state.textContent = simulated ? data.success : data.error; state.classList.toggle('success', simulated);
   $('#frontend-preview').append(name, state);
+  if (simulated && scenario === 'route') data.rows.forEach(row => { const item = document.createElement('div'); item.className = 'task-item'; item.textContent = '□  ' + row[1]; $('#frontend-preview').append(item); });
   $('#logs').textContent = simulated ? data.fixedLogs : data.logs;
   $('#db-caption').textContent = data.table;
   $('#db-head').replaceChildren(); $('#db-body').replaceChildren();
@@ -67,9 +73,10 @@ function renderScenario() {
   $('#simulate').disabled = simulated;
   $('#simulate').textContent = simulated ? 'Sample fix simulated' : 'Simulate this fix';
   $('#saved-count').textContent = records.length;
+  updateFlow();
 }
 function resetSample() {
-  simulated = false; lastAnswer = '';
+  simulated = false; lastAnswer = ''; currentRecordId = null; dirty = false;
   $('#fix-preview').hidden = true; $('#preview-fix').setAttribute('aria-expanded', 'false');
   $('#question').value = ''; $('#investigation-title').value = ''; $('#note').value = ''; $('#save-status').textContent = '';
   setAnswer('Start with the evidence', 'Compare the frontend request with the backend and logs. Then ask the assistant what they tell you.');
@@ -85,7 +92,8 @@ function ask(question) {
   else if (/why|fail|error|issue|problem|log|front|back|database|task|profile|explain|404|500/.test(lower)) lastAnswer = data.explanation;
   else lastAnswer = 'This guided prototype only explains the two sample incidents. Try “Why is this failing?”, “What should I change?”, or “How can I check it?” It cannot inspect your files, run commands, or call an AI model.';
   if (simulated) lastAnswer = 'The fix is already simulated in this sample. ' + lastAnswer;
-  setAnswer('Guided demo response', lastAnswer);
+  dirty = true;
+  setAnswer('Simulated AI response', lastAnswer);
 }
 function renderSaved() {
   $('#saved-list').replaceChildren(); $('#saved-count').textContent = records.length;
@@ -98,8 +106,13 @@ function renderSaved() {
     const button = document.createElement('button'); button.className = 'primary'; button.textContent = 'Open Workspace'; button.onclick = () => showView('workspace');
     empty.append(title, text, button); $('#saved-list').append(empty); return;
   }
-  records.forEach(record => {
+  const query = $('#saved-search').value.trim().toLowerCase();
+  const filter = $('#saved-filter').value;
+  const matching = records.filter(record => (record.title + ' ' + record.note + ' ' + scenarios[record.scenario].title).toLowerCase().includes(query) && (filter === 'all' || (filter === 'fixed' ? record.simulated : !record.simulated)));
+  if (!matching.length) { const empty = document.createElement('p'); empty.className = 'empty-state'; empty.textContent = 'No investigations match your search. Try another title or change the status filter.'; $('#saved-list').append(empty); }
+  matching.forEach(record => {
     const card = document.createElement('article'); card.className = 'saved-card';
+    const badge = document.createElement('span'); badge.className = 'saved-badge'; badge.textContent = record.simulated ? 'Fix simulated' : 'Investigating';
     const h = document.createElement('h3'); h.textContent = record.title;
     const meta = document.createElement('p'); meta.textContent = scenarios[record.scenario].title + ' · ' + (record.simulated ? 'Fix simulated' : 'Investigating') + ' · ' + new Date(record.savedAt).toLocaleString();
     const note = document.createElement('p'); note.textContent = record.note || 'No notes added.';
@@ -107,21 +120,24 @@ function renderSaved() {
     for (const [label, action] of [['Reopen', () => reopen(record)], ['Export note', () => exportRecord(record)], ['Delete saved note', () => {
       const previous = records; records = records.filter(r => r.id !== record.id);
       if (!persist()) { records = previous; $('#saved-status').textContent = 'Could not delete from browser storage. Your note has been kept.'; return; }
-      renderSaved(); $('#saved-status').textContent = 'Saved note deleted from this browser.';
+      if (currentRecordId === record.id) { currentRecordId = null; dirty = true; }
+      renderSaved(); $('#saved-status').replaceChildren(document.createTextNode('Saved note deleted. '));
+      const undo = document.createElement('button'); undo.className = 'secondary'; undo.textContent = 'Undo delete'; undo.onclick = () => { records = previous; if (!persist()) { records = previous.filter(r => r.id !== record.id); $('#saved-status').textContent = 'Could not restore the note to browser storage.'; return; } renderSaved(); $('#saved-status').textContent = 'Saved note restored.'; }; $('#saved-status').append(undo);
     }]]) { const button = document.createElement('button'); button.className = 'secondary'; button.textContent = label; button.setAttribute('aria-label', label + ': ' + record.title); button.onclick = action; actions.append(button); }
-    card.append(h, meta, note, actions); $('#saved-list').append(card);
+    card.append(badge, h, meta, note, actions); $('#saved-list').append(card);
   });
 }
 function reopen(record) {
-  scenario = record.scenario; simulated = record.simulated; lastAnswer = record.answer;
+  scenario = record.scenario; simulated = record.simulated; lastAnswer = record.answer; currentRecordId = record.id; dirty = false;
   $('#question').value = ''; $('#investigation-title').value = record.title; $('#note').value = record.note;
   $('#fix-preview').hidden = true; $('#preview-fix').setAttribute('aria-expanded', 'false');
   setAnswer('Saved guided explanation', record.answer || 'No assistant explanation was saved. You can ask a question now.');
-  $('#save-status').textContent = 'Opened your saved investigation. Saving again creates another snapshot.';
+  $('#save-status').textContent = 'Opened your saved investigation. Edit your notes and save to update this record.';
   renderScenario(); showView('workspace');
 }
 function exportRecord(record) {
-  const data = ['DevDesk prototype investigation', record.title, 'Sample incident: ' + scenarios[record.scenario].title, 'State: ' + (record.simulated ? 'Fix simulated' : 'Investigating'), 'Saved: ' + record.savedAt, '', record.answer, '', 'Notes:', record.note, '', 'Demo data and predefined explanations only; no live AI or project connection.'].join('\n');
+  const sample = scenarios[record.scenario];
+  const data = ['DevDesk demo investigation', record.title, 'Sample incident: ' + scenarios[record.scenario].title, 'State: ' + (record.simulated ? 'Fix simulated' : 'Investigating'), 'Saved: ' + record.savedAt, '', record.answer, '', 'Notes:', record.note, '', 'Frontend snapshot:', record.simulated ? sample.frontendFixed : sample.frontend, '', 'Backend snapshot:', record.simulated ? sample.backendFixed : sample.backend, '', 'Sample logs:', record.simulated ? sample.fixedLogs : sample.logs, '', 'Demo data and predefined explanations only; no live AI or project connection.'].join('\n');
   const url = URL.createObjectURL(new Blob([data], {type: 'text/plain'}));
   const a = document.createElement('a'); a.href = url; a.download = 'devdesk-investigation.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -131,14 +147,38 @@ $('#reset').onclick = resetSample;
 $('#ask-form').onsubmit = event => { event.preventDefault(); ask($('#question').value); };
 document.querySelectorAll('[data-question]').forEach(button => button.onclick = () => { $('#question').value = button.dataset.question; ask(button.dataset.question); });
 $('#preview-fix').setAttribute('aria-expanded', 'false'); $('#preview-fix').setAttribute('aria-controls', 'fix-preview');
-$('#preview-fix').onclick = () => { $('#fix-preview').hidden = !$('#fix-preview').hidden; $('#preview-fix').setAttribute('aria-expanded', String(!$('#fix-preview').hidden)); };
-$('#simulate').onclick = () => { simulated = true; renderScenario(); setAnswer('Sample fix simulated', 'The displayed frontend, backend, and logs now show the proposed successful sample state. No code or database was executed or changed.'); lastAnswer = scenarios[scenario].fix; };
+$('#preview-fix').onclick = () => { $('#fix-preview').hidden = !$('#fix-preview').hidden; $('#preview-fix').setAttribute('aria-expanded', String(!$('#fix-preview').hidden)); updateFlow(); };
+$('#simulate').onclick = () => { simulated = true; dirty = true; renderScenario(); setAnswer('Sample fix simulated', 'The displayed frontend, backend, and logs now show the proposed successful sample state. No code or database was executed or changed.'); lastAnswer = scenarios[scenario].fix; updateFlow(); };
 $('#save-form').onsubmit = event => {
   event.preventDefault(); const title = $('#investigation-title').value.trim();
   if (!title) { $('#save-status').textContent = 'Enter a name for this investigation.'; $('#investigation-title').focus(); return; }
-  const record = {id: String(Date.now()) + '-' + Math.random().toString(36).slice(2), title, scenario, simulated, answer: lastAnswer, note: $('#note').value.trim(), savedAt: new Date().toISOString()};
-  records.unshift(record);
+  const id = currentRecordId || String(Date.now()) + '-' + Math.random().toString(36).slice(2);
+  const record = {id, title, scenario, simulated, answer: lastAnswer, note: $('#note').value.trim(), savedAt: new Date().toISOString()};
+  const index = records.findIndex(item => item.id === id);
+  if (index === -1) records.unshift(record); else records[index] = record;
+  currentRecordId = id; dirty = false;
   const stored = persist(); $('#saved-count').textContent = records.length;
-  $('#save-status').textContent = stored ? 'Saved. Open Saved investigations to revisit it.' : 'Kept in this tab only: browser storage is unavailable. Export your note from Saved investigations before closing.';
+  $('#save-status').textContent = stored ? (index === -1 ? 'Saved. Open Saved investigations to revisit it.' : 'Investigation updated. Your latest notes are saved.') : 'Kept in this tab only: browser storage is unavailable. Export your note from Saved investigations before closing.';
+  updateFlow();
+  toast(stored ? 'Investigation ' + (index === -1 ? 'saved' : 'updated') : 'Note kept in this tab only');
 };
+function updateFlow() {
+  const current = currentRecordId && !dirty ? 'save' : simulated || !$('#fix-preview').hidden ? 'simulate' : lastAnswer ? 'explain' : 'inspect';
+  const order = ['inspect', 'explain', 'simulate', 'save'];
+  document.querySelectorAll('[data-stage]').forEach(item => { const stage = item.dataset.stage; item.classList.toggle('current', stage === current); item.classList.toggle('done', order.indexOf(stage) < order.indexOf(current)); });
+}
+let toastTimer;
+function toast(message) { clearTimeout(toastTimer); $('#toast').textContent = message; toastTimer = setTimeout(() => { $('#toast').textContent = ''; }, 4500); }
+$('#saved-search').oninput = renderSaved;
+$('#saved-filter').onchange = renderSaved;
+for (const input of [$('#investigation-title'), $('#note')]) input.addEventListener('input', () => { dirty = true; updateFlow(); });
+$('#export-current').onclick = () => exportRecord({title: $('#investigation-title').value.trim() || scenarios[scenario].title, scenario, simulated, answer: lastAnswer, note: $('#note').value.trim(), savedAt: new Date().toISOString()});
+$('#copy-logs').onclick = async () => { try { await navigator.clipboard.writeText($('#logs').textContent); toast('Sample logs copied'); } catch { toast('Clipboard unavailable. Use Export snapshot to keep the logs context.'); } };
+const commands = $('#commands');
+$('#open-commands').onclick = () => commands.showModal();
+$('#close-commands').onclick = () => commands.close();
+document.addEventListener('keydown', event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); if (commands.open) commands.close(); else commands.showModal(); } });
+document.querySelectorAll('[data-command]').forEach(button => button.onclick = () => { commands.close(); const command = button.dataset.command; if (Object.hasOwn(scenarios, command)) { scenario = command; resetSample(); showView('workspace'); } else showView(command); });
+window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
 renderScenario();
+if (['saved', 'review'].includes(location.hash.slice(1))) showView(location.hash.slice(1));

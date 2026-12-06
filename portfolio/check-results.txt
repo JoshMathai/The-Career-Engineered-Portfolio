@@ -1,5 +1,5 @@
-Portfolio and site structural checks — December 6, 2026
-Browser interaction evidence for the new prototype: devdesk/checks.txt. Real peer retry remains pending.
+Portfolio structural checks — December 6, 2026
+DevDesk interaction/visual-check scope: devdesk/checks.txt
 
 $ python3 scripts/build_portfolio.py --check
 PASS: both presentation pages match one shared content template.

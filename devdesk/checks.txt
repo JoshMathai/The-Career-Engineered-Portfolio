@@ -16,3 +16,14 @@ PASS — Workspace navigation accepts Enter; Partner review opens its task and f
 PASS — document width equals viewport at 320px and 1440px; desktop shows evidence and assistant side by side.
 
 Limits: one browser; sampled paths, not a full accessibility audit. No real AI calls, project connections, executed SQL, backend, accounts, cloud storage, or real project fixes. Browser-storage denial/corruption paths are implemented but not browser-tested. Real partner feedback and same-reviewer retry are pending. These browser checks used localhost; publication is verified separately in README.
+
+DevDesk polished demo — December 6, 2026
+PASS — both simulated fixes and sample evidence still work after the redesign.
+PASS — a saved note can be reopened and updated without increasing the record count.
+PASS — title/note search and status filtering show matches and a useful no-match state.
+PASS — delete and Undo restore the saved note; edited notes persist after refresh.
+PASS — quick actions can select the profile incident; Ctrl K opens the dialog and Escape closes it.
+PASS — Export snapshot downloads text with frontend/backend/log context; downloaded contents inspected.
+PASS — document width equals viewport at 320px, 1280px, and 1440px; wide layout has side-by-side evidence/assistant.
+OBSERVED — Copy logs resolves and displays success; clipboard contents were not independently confirmed.
+LIMIT — sampled browser checks, not an accessibility audit or real partner feedback. No AI API or server is connected.
