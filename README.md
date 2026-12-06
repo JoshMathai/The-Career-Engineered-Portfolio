@@ -87,7 +87,7 @@ Refined DevDesk into a dark command center with cyan/violet accents, a stack dia
 
 **Limits:** sample services and simulated AI are labeled in the workspace. No genuine model, cloud account system, connected repository, database execution, or real code repair is claimed. The existing museum-role review, team details, and a real DevDesk review/retry remain on the missing-evidence list.
 
-Publication of this redesigned demo is pending verification.
+Publication observed December 6: DevDesk HTML/JavaScript/CSS/check output, both portfolio layouts, and the updated plan returned successfully and matched local files byte-for-byte; the alternate layout succeeded on retry after one transient request failure. [Demo implementation](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/8457ddb) · [readability refinement](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/0c6c4b4) · [successful deployment](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47699222669). The canonical live demo loaded in the browser, explanation text measured 16px, and its document fit 1280px and 320px viewports.
 
 ### Missing information and evidence to keep track of
 
