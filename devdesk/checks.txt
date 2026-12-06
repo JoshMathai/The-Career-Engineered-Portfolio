@@ -1,0 +1,18 @@
+DevDesk v0.1 — observed checks, December 6, 2026
+
+PASS — node --check devdesk/app.js: JavaScript syntax.
+PASS — shared portfolio generator/content checks and site link/fragment/asset checker.
+
+Local AI-operated browser checks:
+PASS — route incident explains /api/tasks versus /api/todos; proposed diff is displayed before simulation.
+PASS — simulation changes displayed frontend/logs and shows 2 sample tasks; no real code runs.
+PASS — named investigation and note appear in Saved investigations.
+PASS — saved investigation survives refresh and reopens with its title, note, and simulated state.
+PASS — profile incident explains display_name versus full_name and simulates a query alias with sample HTTP 200 logs.
+PASS — a second named note is saved; exporting it downloads a text file containing its investigation details.
+PASS — Reset sample leaves the saved investigation count unchanged.
+PASS — an unsupported question states the guided demo's limits.
+PASS — Workspace navigation accepts Enter; Partner review opens its task and feedback link.
+PASS — document width equals viewport at 320px and 1440px; desktop shows evidence and assistant side by side.
+
+Limits: one browser; sampled paths, not a full accessibility audit. No real AI calls, project connections, executed SQL, backend, accounts, cloud storage, or real project fixes. Browser-storage denial/corruption paths are implemented but not browser-tested. Real partner feedback and same-reviewer retry are pending. These browser checks used localhost; publication is verified separately in README.

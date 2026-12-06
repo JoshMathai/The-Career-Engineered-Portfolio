@@ -1,26 +1,31 @@
 ---
-name: Programming research partner review
-about: Trace a source, decision, and check; record real feedback and retry
-title: 'Programming research review: '
+name: DevDesk creative project review
+about: Try the prototype, record an observed obstacle, then verify a useful change
+title: 'DevDesk review: '
 labels: ''
 assignees: ''
 ---
 
-## Actual reviewer task
-Reviewer handle, date, page URL, browser/device:
-Trace Timer documentation → ten-second reset rule → Coin Dash gameplay story. Explain why at least one of the last two coins is reachable without a safe marker, and what the model does not establish. Compare the two first-screen sketches and identify an unclear rule or account-journey step.
+## Reviewer and task
+Reviewer handle, date, browser/device:
+Prototype URL: https://joshmathai.github.io/The-Career-Engineered-Portfolio/devdesk/
 
-## Specific observation
-Task attempted:
-Expected versus actual result:
-Page/section and suggested improvement:
+Without coaching: inspect the task-list incident, identify the mismatch from the four panels, ask why it fails, preview and simulate a fix, save a named investigation with a note, and reopen it from Saved investigations. Refresh and check the saved note. Try the profile incident and explain the demo's limits.
+
+Task actually attempted (repeat this exact task on retry):
+Expected result:
+Observed action/obstacle and exact screen/control:
+Suggested improvement:
 
 ## Owner response
-Accept/defer and reason:
-Accepted documentation/code change permalink:
-Verification performed and actual result:
+Decision and reason:
+Actual useful change:
+Commit/code link:
+Check performed and actual result:
 
-## Same reviewer retry — before closure
-Reviewer, date, affected task:
-Actual result:
-Keep open until the affected task succeeds on retry. Do not invent review evidence.
+## Same reviewer retry
+Reviewer and date:
+Same task attempted:
+Actual outcome and remaining next step:
+
+Leave open until the real retry succeeds. Do not invent feedback or treat automated checks as a human review. This prototype uses sample data and predefined explanations; accounts, cloud persistence, live AI, and project connections are not implemented. Keep private details and credentials out of the issue.

@@ -10,7 +10,7 @@ The Orchestration Log: The AI initially suggested adding a full framework/backen
 <a id="improve-and-hand-off"></a>
 ## Improve and Hand Off
 
-Updated December 4, 2026 · IS218–003 · Due Sunday, December 6, 2026, 11:59 p.m. Eastern. Use the same links for the final demo on December 7 or 10.
+Updated December 6, 2026 · IS218–003 · Due Sunday, December 6, 2026, 11:59 p.m. Eastern. Use the same links for the final demo on December 7 or 10.
 
 **Direct submission destination:** [Improve and Hand Off](https://joshmathai.github.io/The-Career-Engineered-Portfolio/#improve-and-hand-off). Publication verification is recorded below; the intended URL alone does not establish deployment.
 
@@ -19,7 +19,7 @@ Updated December 4, 2026 · IS218–003 · Due Sunday, December 6, 2026, 11:59 p
 - Kept the supplied résumé PDF, owner-supplied GitHub and LinkedIn profiles, project links, and repository links in both shared-template layouts.
 - Added an anchored handoff section containing the portfolio, repository, [actual local checks](portfolio/check-results.txt), check source, review task, and explicit issue/change/retry placeholders.
 - Featured the individual museum case study and retained the same team case study at `#group-project`. Josh deferred the team update on December 4; current team/app/repository/contribution evidence remains pending.
-- Paused Coin Dash at Josh’s request. Removed its featured case study and active-project navigation; preserved its historical research. A replacement topic has not been chosen.
+- Paused Coin Dash at Josh’s request. Removed its featured case study and active-project navigation; preserved its historical research. DevDesk is now the replacement topic; see the current creative-project record below.
 - Updated the existing [review issue template](.github/ISSUE_TEMPLATE/portfolio-review.md) to collect a real task, observation, useful change and reason, verification, and same-reviewer retry. No issue or peer feedback was fabricated.
 - Retained black styling and white actions, added the review layout, and made generation replace output files atomically after an interrupted file overwrite.
 
@@ -32,7 +32,7 @@ Start on the portfolio home page. Find the individual museum project, explain Jo
 3. The same classmate retries the same task. Record the actual outcome and next step before closing a successful review.
 4. Replace the pending entries in the public handoff section with that real issue and its change/check links. Add current team evidence to the same case study as the team finishes.
 
-**Real review status:** classmate issue pending · observed obstacle pending · peer-driven change pending · verification of that change pending · same-task retry not run. The public repository issues API returned no issues on December 4. Preparation and AI-operated checks do not count as classmate observation or retry.
+**Real review status:** [issue #1 from jmb26243](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/1) received December 5: the museum README needs a clearly labeled role section. Owner response/change, verification, and same-reviewer retry remain pending. DevDesk is a separate owner-requested prototype, not a change attributed to that feedback. Preparation and AI-operated checks do not count as classmate observation or retry.
 
 ### What I can explain
 
@@ -41,6 +41,45 @@ The site uses HTML/CSS and GitHub Pages. Both layouts come from one content temp
 ### Validation and limits
 
 Shared-template, portfolio-content/evidence links, and local-target checks passed on December 4; see [recorded output](portfolio/check-results.txt). Museum live-site and repository HTTP requests returned 200 on December 4; this checks reachability only. LinkedIn content has not been independently verified. Local browser checks on December 4: the direct handoff URL focused its section; Enter on the handoff navigation and Back to top focused the expected section and heading. The main layout fit 1280px and 390px viewports; the alternate layout fit 390px. The handoff changed from two columns to one at phone width. These are sampled AI-operated checks, not a full accessibility audit. Publication observed December 4: the canonical home page and both presentation pages, stylesheet, check output, and résumé returned successfully and matched the local files byte-for-byte. [Checkpoint implementation](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/28f916c) · [independent reviewer-task revision](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/2d99ce1) · [successful Pages deployment](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47419893520). The canonical home contains the `improve-and-hand-off` section target. Team contribution and real review/retry remain pending. Keep the full career reflection and private career details in Canvas.
+
+
+<a id="devdesk-prototype"></a>
+## DevDesk — current creative project, first prototype
+
+Updated December 6, 2026. Josh selected a development dashboard to replace Coin Dash and requested a very basic first version for partner review. **DevDesk** is the working name. This supersedes the earlier Coin Dash direction; it is not the final application draft.
+
+- [Try DevDesk](https://joshmathai.github.io/The-Career-Engineered-Portfolio/devdesk/) · [source](devdesk/) · [current creative project plan](programming-research/index.html) · [recorded checks](devdesk/checks.txt).
+- The portfolio now features DevDesk as the active creative case study. Earlier museum coursework and the continuing group case study remain available.
+- Coin Dash's [plan and model evidence are archived](programming-research/coin-dash-archive.html). No game work was resumed.
+
+### Current behavior and limits
+
+DevDesk displays sample frontend code/UI, backend routes, database rows, and logs together. Two incidents cover a frontend/API route mismatch and a query/schema column mismatch. Suggested questions and a basic keyword router select predefined explanations of that evidence. The reviewer can preview a sample diff, simulate the displayed result, save a named investigation with notes, reopen it after refresh in the same browser, export it, or delete the local note.
+
+**This is an interactive browser prototype, not live AI.** There is no model API, project connector, real command/code execution, running backend/database, registration/login, or server-owned history. “Database” is a sample HTML table; logs are fixed examples; simulated fixes only change displayed data. localStorage is browser-local and may be unavailable or cleared. Saved-note export offers a portable text copy.
+
+Josh supplied the concept and first-version scope. Codex assisted implementation, examples, documentation, and verification. No automated or AI-operated check is attributed to a real classmate.
+
+### Partner task
+
+Start at DevDesk. Inspect “Task list will not load” and explain the mismatch using the frontend, backend, and logs. Ask why it fails, preview the proposed change, and simulate it. Add a note, save the investigation, reopen it from Saved investigations, then refresh and find it again. Try the profile incident. Explain what is sample behavior and what remains unbuilt.
+
+Use the in-app **Partner review** tab and [creative-project issue template](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/new?template=programming-review.md). Record the first actual obstacle; choose a useful change with a reason; link the code and actual check; have the same reviewer retry that same task. No real DevDesk review or retry has occurred yet.
+
+### Verification
+
+JavaScript syntax, shared portfolio generation/content links, and local HTML assets/fragments passed. Local browser checks exercised both sample fixes, save/reopen/refresh, note export, reset preserving saved notes, unsupported-question limits, Enter navigation, and document widths at 320px and 1440px. See [exact scope and limits](devdesk/checks.txt). Publication verification is pending below.
+
+### Later draft — still unimplemented
+
+Choose a genuine AI workflow and provider; define minimal project input; build authentication, owned records and private history on a backend; add account maintenance and sign-out; test user isolation, failures, and persistence. Decide separately whether to add approved real edits or commands. Keep the first live AI workflow small rather than promising unrestricted project control.
+
+### Missing information and evidence to keep track of
+
+- Current group project name, purpose, live app, shared repository, Josh's contribution, and supporting screenshot/code/issue/test links. Josh deferred this update.
+- Existing [portfolio review #1](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/1): jmb26243 could not find a clearly labeled “My Role” section in the museum README. Owner response/change, verification, and the real reviewer retry remain pending. This new prototype does not resolve that separate observation.
+- A real DevDesk partner review issue, an accepted change, verification, and same-task retry.
+- Final AI scope, real integration approach, backend/account/persistence work, and final tests. These are future implementation choices, not completed features.
 
 ## Portfolio Plan record
 
@@ -154,6 +193,8 @@ Checked / Shared content, local links, published files, desktop/phone-width layo
 Next / Start the group project with teammates and record a real partner's issue → response/change → verification → retry; manually confirm the professional profile and PDF preview in a regular browser.
 
 ## Creative Project Plan record
+
+**Historical Coin Dash record through November 19.** The current project is [DevDesk](#devdesk-prototype); its earlier game plan is [archived](programming-research/coin-dash-archive.html).
 
 Latest update November 19, 2026 · IS218–003 · Review 2 plan/SPEC checkpoint due November 19, 2026, 2:30 p.m. Eastern. Original Plan checkpoint: November 12 (historical).
 

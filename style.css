@@ -487,3 +487,9 @@ border-bottom:0}
   .handoff-grid,.handoff-notes{grid-template-columns:1fr;gap:24px}
   .review-task,.review-record{padding:20px}
 }
+
+.devdesk-preview{padding:24px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at top right,#1f3c34,#101719 75%)}
+.devdesk-preview strong{font-size:2rem;line-height:1.1;letter-spacing:-.05em;margin:12px 0 18px}
+.devdesk-preview small{font-size:.75rem;color:var(--muted);margin-top:14px}
+.stack-labels{display:flex;flex-wrap:wrap;gap:6px}.stack-labels span{padding:3px 7px;border:1px solid #42594f;font-size:.75rem;color:#c5e6d8}
+.layout-evidence .case-card--group{grid-column:1/-1}

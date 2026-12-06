@@ -1,24 +1,17 @@
-Portfolio checkpoint checks — December 4, 2026
-Scope: local structural checks; not classmate feedback, a full accessibility audit, or proof of publication.
+Portfolio and site structural checks — December 6, 2026
+Browser interaction evidence for the new prototype: devdesk/checks.txt. Real peer retry remains pending.
 
 $ python3 scripts/build_portfolio.py --check
 PASS: both presentation pages match one shared content template.
 
 $ python3 scripts/check_portfolio.py
-PASS: A and B have identical main text and links, including the individual and continuing team case studies.
+PASS: A and B have identical main text and links, including DevDesk, earlier museum work, and the continuing team case study.
 PASS: both layout switches work as local links; one current option on each page.
 PASS: current résumé, owned GitHub/LinkedIn, and portfolio repository links present.
 PASS: direct handoff section, recorded checks, review issue template, and team-case link present; Coin Dash is not featured.
 Limit: structural checks do not establish browser behavior or real peer review.
 
 $ python3 scripts/check_site.py
-PASS: 4 HTML pages; 82 local targets/fragments; unique IDs;
+PASS: 6 HTML pages; 120 local targets/fragments; unique IDs;
 one H1 per page; language/viewport metadata; résumé PDF signature.
 Limit: does not test external links, visual layout, PDF readability, or keyboard behavior.
-
-Browser checks — December 4, 2026 (AI-operated, local preview)
-PASS: handoff direct URL and keyboard navigation focus the handoff section.
-PASS: Back to top via Enter focuses the hero heading.
-PASS: main layout has no document overflow at 1280px and 390px; alternate layout has none at 390px.
-PASS: handoff uses two columns at desktop width and one at phone width.
-Limit: sampled checks, not a full accessibility audit or real classmate task/retry.
