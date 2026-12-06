@@ -68,7 +68,7 @@ Use the in-app **Partner review** tab and [creative-project issue template](http
 
 ### Verification
 
-JavaScript syntax, shared portfolio generation/content links, and local HTML assets/fragments passed. Local browser checks exercised both sample fixes, save/reopen/refresh, note export, reset preserving saved notes, unsupported-question limits, Enter navigation, and document widths at 320px and 1440px. See [exact scope and limits](devdesk/checks.txt). Publication verification is pending below.
+JavaScript syntax, shared portfolio generation/content links, and local HTML assets/fragments passed. Local browser checks exercised both sample fixes, save/reopen/refresh, note export, reset preserving saved notes, unsupported-question limits, Enter navigation, and document widths at 320px and 1440px. See [exact scope and limits](devdesk/checks.txt). Publication observed December 6: both portfolio layouts, the DevDesk HTML/JavaScript/CSS/check log, the new project plan, and the Coin Dash archive returned successfully and matched the pushed files byte-for-byte. [Implementation commit](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/a62d94e) · [successful Pages deployment](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47694043336).
 
 ### Later draft — still unimplemented
 
