@@ -13,6 +13,9 @@ import secrets
 import sqlite3
 import time
 
+if __name__ == '__main__':
+    print('Starting DevDesk. Loading the account app...', flush=True)
+
 from flask import Flask, abort, flash, g, jsonify, redirect, render_template, request, session, url_for, send_from_directory
 from flask_wtf.csrf import CSRFProtect, CSRFError, generate_csrf
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -232,7 +235,7 @@ def create_app(config=None):
 
     @app.get('/devdesk/<asset>')
     def assets(asset):
-        if asset not in {'app.js','style.css','checks.txt','handoff.html'}:
+        if asset not in {'app.js','style.css','checks.txt','handoff.html','project.html'}:
             abort(404)
         return send_from_directory(ASSETS,asset)
 
@@ -308,4 +311,4 @@ def create_app(config=None):
 
 
 if __name__=='__main__':
-    create_app().run(host='127.0.0.1',port=int(os.getenv('PORT','5001')),debug=False)
+    create_app().run(host='127.0.0.1',port=int(os.getenv('PORT','5057')),debug=False)

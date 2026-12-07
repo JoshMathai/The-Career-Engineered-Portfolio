@@ -43,6 +43,28 @@ The site uses HTML/CSS and GitHub Pages. Both layouts come from one content temp
 Shared-template, portfolio-content/evidence links, and local-target checks passed on December 4; see [recorded output](portfolio/check-results.txt). Museum live-site and repository HTTP requests returned 200 on December 4; this checks reachability only. LinkedIn content has not been independently verified. Local browser checks on December 4: the direct handoff URL focused its section; Enter on the handoff navigation and Back to top focused the expected section and heading. The main layout fit 1280px and 390px viewports; the alternate layout fit 390px. The handoff changed from two columns to one at phone width. These are sampled AI-operated checks, not a full accessibility audit. Publication observed December 4: the canonical home page and both presentation pages, stylesheet, check output, and résumé returned successfully and matched the local files byte-for-byte. [Checkpoint implementation](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/28f916c) · [independent reviewer-task revision](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/2d99ce1) · [successful Pages deployment](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47419893520). The canonical home contains the `improve-and-hand-off` section target. Team contribution and the real reviewer retry remain pending. The December 6 role improvement and current checks are recorded above. Keep the full career reflection and private career details in Canvas.
 
 
+## DevDesk — simplified final demo
+
+JoshMathai with AI assistance. The creative app now centers on three steps:
+inspect one bug, try its sample fix, and save the investigation. Extra logs,
+data, and additional saved-record actions are collapsed. Real account storage,
+private history, account updates, and the existing two examples remain available.
+
+- [Short project article and presentation answers](devdesk/project.html).
+- [Run the account app](devdesk/server/README.md), then open http://127.0.0.1:5057/.
+- The public GitHub Pages version remains a browser-local sample. The Flask
+  account app runs locally; no public backend has been provisioned.
+- Twelve account tests passed. JavaScript syntax, shared portfolio generation,
+  portfolio checks, and the local-link check passed. Browser checks confirmed
+  account save/sign-out/sign-in recovery, a second account's empty history,
+  browser-local save/refresh, the optional example, and the explanation button.
+- Layout checked at 1280px and 320px; the phone page fits without horizontal
+  overflow after fixing the example selector's narrow layout.
+- [Peer issue #2](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/2)
+  and its [actual successful retry](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/2#issuecomment-7468949275)
+  are linked in the article. That feedback covers the earlier assistant-button
+  improvement; the simplified layout/account task still needs a fresh peer check.
+
 <a id="creative-improve-and-hand-off"></a>
 ## Creative Project — Improve and Hand Off
 
@@ -54,13 +76,13 @@ Updated December 6, 2026. This account version supersedes the earlier static-onl
 
 The new checkpoint explicitly asks for sign-in, private history, account updates, and finding the same result after signing out and back in. Added a locally runnable Flask/SQLite account app around the existing simulated workspace. Registration, password hashing, authentication, account-owned saved records, display-name/password updates, and sign-out are real. The assistant and sample services remain simulations; no AI key is needed.
 
-[Follow the setup steps](devdesk/server/README.md), then open http://127.0.0.1:5001/. The public GitHub Pages app remains a static demo with browser-local notes. It does not run the Python server. No public backend hosting has been configured. Local SQLite history persists in `~/.devdesk-data/` across server restarts.
+[Follow the setup steps](devdesk/server/README.md), then open http://127.0.0.1:5057/. The public GitHub Pages app remains a static demo with browser-local notes. It does not run the Python server. No public backend hosting has been configured. Local SQLite history persists in `~/.devdesk-data/` across server restarts.
 
 ### Reviewer task and actual peer status
 
 Create an account and sign in. Investigate the task-list incident, ask why it fails, preview/simulate a fix, and save a named investigation with a note. Sign out and back in, then reopen the same result. Update your display name with your current password and verify that history remains. Use a second account to check private history. Try without coaching, then swap roles.
 
-Use the [creative review issue template](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/new?template=programming-review.md). **Peer issue received:** [DevDesk review #2 from jmb26243](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/2), December 6, Chrome on an HP laptop. The reviewer completed the static task but took time to find the assistant. Added a prominent **Open assistant** button beside the opening description; it moves keyboard focus and scrolls to the assistant heading. This accepts the suggestion because the assistant should be discoverable before someone reads all four service panels. [Improvement commit f900766](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/f900766) · [Interface change](devdesk/index.html) · [navigation behavior](devdesk/app.js). Desktop and 320px browser checks confirmed heading focus and direct navigation; Tab continues to the first suggested question. **Pending:** the same reviewer repeats the original static task and records the outcome in #2. Their account/private-history task has not yet been observed. The account implementation is owner-directed; the museum portfolio issue remains separate.
+Use the [creative review issue template](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/new?template=programming-review.md). **Peer issue received:** [DevDesk review #2 from jmb26243](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/2), December 6, Chrome on an HP laptop. The reviewer completed the static task but took time to find the assistant. Added a prominent **Open assistant** button beside the opening description; it moves keyboard focus and scrolls to the assistant heading. This accepts the suggestion because the assistant should be discoverable before someone reads all four service panels. [Improvement commit f900766](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/f900766) · [Interface change](devdesk/index.html) · [navigation behavior](devdesk/app.js). Desktop and 320px browser checks confirmed heading focus and direct navigation; Tab continues to the first suggested question. The same reviewer <a href="https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/2#issuecomment-7468949275">reported a successful retry on December 6</a> and closed #2. The newly simplified layout and account/private-history task have not yet been observed by a classmate. The account implementation is owner-directed; the museum portfolio issue remains separate.
 
 ### Checks and explanation
 
