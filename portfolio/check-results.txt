@@ -12,6 +12,19 @@ PASS: direct handoff section, recorded checks, review issue template, and team-c
 Limit: structural checks do not establish browser behavior or real peer review.
 
 $ python3 scripts/check_site.py
-PASS: 7 HTML pages; 139 local targets/fragments; unique IDs;
+PASS: 7 HTML pages; 141 local targets/fragments; unique IDs;
 one H1 per page; language/viewport metadata; résumé PDF signature.
 Limit: does not test external links, visual layout, PDF readability, or keyboard behavior.
+
+Portfolio peer issue #1 — December 6, 2026
+OBSERVATION — jmb26243 could not find Josh's clearly labeled role in the museum README.
+CHANGE — museum commit be3e521 adds My Role near the top, crediting AI assistance.
+https://github.com/JoshMathai/Final-Batman-Museum-Site/commit/be3e521
+PASS — My Role precedes Project Overview; index.html source target exists.
+PASS — published GitHub README rendered the My Role heading, contribution text,
+AI attribution, source link, and live exhibit link in a browser.
+PASS — both portfolio layouts link to README.md#my-role beside the museum case study
+and include the real issue, change commit, and recorded checks in the handoff.
+LIMIT — these are AI-operated checks. The same reviewer's original-task retry remains
+pending, as do the deferred team app/repository/contribution details. Full career
+reflection stays in private Canvas.
