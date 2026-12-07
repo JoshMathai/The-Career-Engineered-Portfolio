@@ -1,3 +1,32 @@
+CrowdMeter portfolio addition — December 7, 2026
+JoshMathai with AI assistance.
+
+SCOPE: only this portfolio repository changed. CrowdMeter source was read from
+JoshMathai/crowdmeter at 85bda2eec633db23f08df957aca15b2b06eb9a21. No writes,
+issues, pull requests, deployment, runtime calls, or tests were made against that
+application. Temporary source copies were kept outside the portfolio repository.
+
+EVIDENCE: package.json shows Node/Express/MongoDB; server.mjs proxies /api to the
+backend; backend.mjs implements account/session storage; index.html explicitly
+labels its facility crowd levels as sample data. The three-VM deployment is
+Josh's supplied project description; the running VMs were not independently
+checked. No official NJIT service or live occupancy feed is claimed.
+
+PASS: build_portfolio.py generation and check_portfolio.py. Both layouts share
+four project cards: CrowdMeter, DevDesk, museum, and Bench & Bolt. The new card
+links the repository and source permalinks, and preserves professional links.
+PASS: check_site.py — 10 HTML pages, 182 local targets/fragments, unique IDs,
+one H1 per page, language/viewport metadata, and resume PDF signature.
+PASS: git diff --check.
+
+BROWSER: new card inspected at 1280px and 320px. The three-VM diagram and card fit
+without horizontal overflow. Enter toggled the architecture/scope disclosure.
+The source link points to the supplied CrowdMeter repository. The alternate
+journal layout also fits 320px and shows the same CrowdMeter heading. Temporary
+viewport settings were reset. These are AI-operated checks, not a peer review.
+
+--- Earlier dated check records ---
+
 Portfolio final — December 7, 2026
 JoshMathai with AI assistance.
 
