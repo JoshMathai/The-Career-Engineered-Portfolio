@@ -43,6 +43,17 @@ The site uses HTML/CSS and GitHub Pages. Both layouts come from one content temp
 Shared-template, portfolio-content/evidence links, and local-target checks passed on December 4; see [recorded output](portfolio/check-results.txt). Museum live-site and repository HTTP requests returned 200 on December 4; this checks reachability only. LinkedIn content has not been independently verified. Local browser checks on December 4: the direct handoff URL focused its section; Enter on the handoff navigation and Back to top focused the expected section and heading. The main layout fit 1280px and 390px viewports; the alternate layout fit 390px. The handoff changed from two columns to one at phone width. These are sampled AI-operated checks, not a full accessibility audit. Publication observed December 4: the canonical home page and both presentation pages, stylesheet, check output, and résumé returned successfully and matched the local files byte-for-byte. [Checkpoint implementation](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/28f916c) · [independent reviewer-task revision](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/2d99ce1) · [successful Pages deployment](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47419893520). The canonical home contains the `improve-and-hand-off` section target. Team contribution and the real reviewer retry remain pending. The December 6 role improvement and current checks are recorded above. Keep the full career reflection and private career details in Canvas.
 
 
+## Bench & Bolt — my Group Customer Studio final
+
+- [Personal project article](bench-bolt/) with my coordinator-workflow contribution,
+  a short demo, the simulated change, and the real team issue/fix/retry links.
+- [My contribution PR #6](https://github.com/FangzeW1/Group-Customer-Studio/pull/6)
+  was integrated through team PR #10. The team reports the integrated app deployed.
+- I reran the latest team code with AI assistance: 123 tests passed against
+  revision 8b7292d. [Checks and evidence boundaries](bench-bolt/checks.txt).
+- Final Website URL: https://joshmathai.github.io/The-Career-Engineered-Portfolio/bench-bolt/
+  — my own portfolio article, distinct from the shared Review 2–4 links.
+
 ## DevDesk — simplified final demo
 
 JoshMathai with AI assistance. The creative app now centers on three steps:
