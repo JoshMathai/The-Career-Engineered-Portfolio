@@ -1,0 +1,40 @@
+Bench & Bolt personal final article — JoshMathai with AI assistance
+Checked December 7, 2026.
+
+Latest team main 8b7292d was read from the shared repository. An isolated source
+snapshot was extracted and checked using the existing project Python environment:
+123 tests passed in 110.15s. Temporary test databases were isolated from production.
+
+The team's integration CI run 47753220781 at 0b4561ae2aa9b607ba59d269f6e39453279c7c7b
+completed successfully: 123 passed in 10.26s; verify and publish jobs succeeded.
+https://github.com/FangzeW1/Group-Customer-Studio/actions/runs/47753220781
+
+GitHub records: original contribution PR #6 was integrated with PR #5 through
+PR #10. The team README records deployment on December 7. The live public home
+page returned HTTP 200 and showed the integrated coordinator workflow wording.
+No production request or credentials were published in preparing this article.
+
+Actual peer evidence: issue #8 by FangzeW1 reported unclear optional/required
+labels and a missing description counter. jmb26243 implemented the change in
+40e293d. FangzeW1's retry comment 7471504222 confirms the improvements and valid
+submission/validation. Issue #7 separately records database-level validation and
+jmb26243's independent 80-test retry in comment 7471444342. These are actual GitHub
+records, separate from simulated Maya Chen's written scenario.
+
+My review evidence: AI-assisted inspection of PR #5's form/service/detail flow,
+its missing-detail-redirect integration dependency, and the real HTTP validation,
+queue/detail, status, follow-up, migration, and persistence tests. No additional
+manual observation or submitted GitHub approval by Josh is invented.
+
+Portfolio generation, shared-content, local target/fragment, language/viewport,
+unique-ID and one-H1 checks passed for the new article and both portfolio layouts.
+Visual inspection passed at 1280px desktop and 320px phone widths. The document
+fit each viewport without horizontal overflow. The question disclosure opened
+and closed correctly, with its answer readable at phone width. The temporary
+viewport override was reset after checking.
+
+Limits: a separate customer-mode acceptance conversation is not claimed. Deployment
+and production-container checks are attributed to the team's deployment record;
+my local test run does not independently audit the live server. Use synthetic
+inquiries for a demo and the privately shared coordinator account. A preferred
+day is not an appointment; no payment or external message is implemented.
