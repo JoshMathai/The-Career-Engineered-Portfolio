@@ -15,7 +15,7 @@ python -m pip install -r devdesk/server/requirements-dev.txt
 python devdesk/server/app.py
 ```
 
-Open **http://127.0.0.1:5001/**. Keep the terminal running. Stop it with Ctrl+C. On Windows, activate with `.devdesk-venv\Scripts\activate` and use `python` where needed.
+Open **http://127.0.0.1:5057/**. Keep the terminal running. Stop it with Ctrl+C. On Windows, activate with `.devdesk-venv\Scripts\activate` and use `python` where needed.
 
 Create a test account, sign in, and save a named investigation. Sign out, sign back in with the same account, and reopen the same record. Use a second test account to check that its history starts empty.
 

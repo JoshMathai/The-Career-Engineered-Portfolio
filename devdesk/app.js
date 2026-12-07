@@ -5,11 +5,11 @@ const scenarios = {
   route: {
     title: 'Task list will not load', frontend: "fetch('/api/tasks')\n  .then(res => res.json())\n  .then(renderTasks);", frontendFixed: "fetch('/api/todos')\n  .then(res => res.json())\n  .then(renderTasks);",
     backend: "@app.get('/api/todos')\ndef list_todos():\n    return jsonify(todos)", backendFixed: "@app.get('/api/todos')\ndef list_todos():\n    return jsonify(todos)", description: 'The sample API exposes a list of tasks at /api/todos.', headers: ['id', 'title', 'done'], rows: [[1, 'Build project dashboard', 'false'], [2, 'Review the first draft', 'false']], table: 'todos · 2 sample rows', error: 'Could not load tasks. Request returned 404.', success: '2 sample tasks loaded.', logs: '09:41:02 INFO  UI requested task list\n09:41:02 GET   /api/tasks  404\n09:41:02 ERROR No route for /api/tasks', fixedLogs: '09:42:00 DEMO  Proposed endpoint change simulated\n09:42:00 GET   /api/todos  200\n09:42:00 INFO  2 sample tasks displayed',
-    explanation: 'The frontend requests /api/tasks, but the backend only exposes /api/todos. The log confirms a 404 for /api/tasks. The sample database contains two tasks, so this example points to an endpoint mismatch rather than missing data.', fix: 'Change the frontend request to /api/todos so it matches the existing backend route. Keep one endpoint name consistent across the UI and API.', check: 'In a real app, request the agreed endpoint, expect HTTP 200, and confirm the two task titles appear. Also check the empty-list and failed-request states. Here you can simulate only the successful sample state.', diff: "- fetch('/api/tasks')\n+ fetch('/api/todos')"
+    explanation: 'The browser requests /api/tasks, but the server provides /api/todos. The different names cause the 404 error. Use /api/todos in the browser request.', fix: 'Change the frontend request to /api/todos so it matches the existing backend route. Keep one endpoint name consistent across the UI and API.', check: 'In a real app, request the agreed endpoint, expect HTTP 200, and confirm the two task titles appear. Also check the empty-list and failed-request states. Here you can simulate only the successful sample state.', diff: "- fetch('/api/tasks')\n+ fetch('/api/todos')"
   },
   schema: {
     title: 'Profile page returns an error', frontend: "fetch('/api/profile')\n  .then(res => res.json())\n  .then(showProfile);", frontendFixed: "fetch('/api/profile')\n  .then(res => res.json())\n  .then(showProfile);", backend: "@app.get('/api/profile')\ndef profile():\n    return query('SELECT display_name FROM users')", backendFixed: "@app.get('/api/profile')\ndef profile():\n    return query('SELECT full_name AS display_name FROM users')", description: 'The profile query requests a field that must match the sample schema.', headers: ['id', 'full_name'], rows: [[1, 'Sample Developer']], table: 'users · 1 sample row', error: 'Profile could not load. Request returned 500.', success: 'Welcome, Sample Developer.', logs: '09:41:10 GET   /api/profile  500\n09:41:10 ERROR no such column: display_name\n09:41:10 INFO  Available field: users.full_name', fixedLogs: '09:42:00 DEMO  Query alias change simulated\n09:42:00 GET   /api/profile  200\n09:42:00 INFO  display_name: Sample Developer',
-    explanation: 'The frontend requests the available /api/profile route. The backend query asks for display_name, but the sample users table has full_name. The log names the missing column. This example points to a query/schema mismatch.', fix: 'Select full_name AS display_name in this sample query. The alias preserves the display_name field expected by the UI while using the existing database column. A real change would also need query and response-contract tests.', check: 'In a real app, run the query against a test database, verify the response contains display_name, and check the profile UI. This demo only simulates that result; it does not execute SQL.', diff: '- SELECT display_name FROM users\n+ SELECT full_name AS display_name FROM users'
+    explanation: 'The query asks for display_name, but the sample table has full_name. Use full_name AS display_name so the query matches the table and keeps the field name the screen expects.', fix: 'Select full_name AS display_name in this sample query. The alias preserves the display_name field expected by the UI while using the existing database column. A real change would also need query and response-contract tests.', check: 'In a real app, run the query against a test database, verify the response contains display_name, and check the profile UI. This demo only simulates that result; it does not execute SQL.', diff: '- SELECT display_name FROM users\n+ SELECT full_name AS display_name FROM users'
   }
 };
 let scenario = 'route';
@@ -56,7 +56,7 @@ async function loadAccountHistory() {
   $('#save-form button[type="submit"]').textContent = 'Save to account';
   $('#save-form button[type="submit"]').disabled = true;
   $('#storage-description').textContent = 'Stored on this DevDesk server under your signed-in account.';
-  $('#account-review-context').textContent = 'You are using the account-backed app. Complete the sign-in, save, sign-out, and sign-in task here; the service panels and assistant are still simulated.';
+  $('#account-review-context').textContent = 'You are using the account app. Save an investigation, sign out, and sign back in to find it again. The example bug and fix are simulated.';
   $('#saved-description').textContent = 'Your account-owned investigations. Sign out and sign back in to find them again.';
   try {
     const response = await fetch('/api/devdesk/records');
@@ -116,7 +116,7 @@ function renderScenario() {
   $('#incident-state').classList.toggle('warning', !simulated);
   $('#diff').textContent = data.diff;
   $('#simulate').disabled = simulated;
-  $('#simulate').textContent = simulated ? 'Sample fix simulated' : 'Simulate this fix';
+  $('#simulate').textContent = simulated ? 'Sample fix tried' : 'Try sample fix';
   $('#saved-count').textContent = records.length;
   updateFlow();
 }
@@ -124,7 +124,7 @@ function resetSample() {
   simulated = false; lastAnswer = ''; currentRecordId = null; dirty = false;
   $('#fix-preview').hidden = true; $('#preview-fix').setAttribute('aria-expanded', 'false');
   $('#question').value = ''; $('#investigation-title').value = ''; $('#note').value = ''; $('#save-status').textContent = '';
-  setAnswer('Start with the evidence', 'Compare the frontend request with the backend and logs. Then ask the assistant what they tell you.');
+  setAnswer('Start with the evidence', 'Compare the browser request with the server route. Choose “Why does it fail?” for an explanation.');
   renderScenario();
 }
 function ask(question) {
@@ -135,10 +135,10 @@ function ask(question) {
   if (/check|test|verify/.test(lower)) lastAnswer = data.check;
   else if (/fix|change|repair/.test(lower)) lastAnswer = data.fix;
   else if (/why|fail|error|issue|problem|log|front|back|database|task|profile|explain|404|500/.test(lower)) lastAnswer = data.explanation;
-  else lastAnswer = 'This guided prototype only explains the two sample incidents. Try “Why is this failing?”, “What should I change?”, or “How can I check it?” It cannot inspect your files, run commands, or call an AI model.';
+  else lastAnswer = 'Try asking why this example fails, what to change, or how to check it. The explanations are predefined, not live AI.';
   if (simulated) lastAnswer = 'The fix is already simulated in this sample. ' + lastAnswer;
   dirty = true;
-  setAnswer('Simulated AI response', lastAnswer);
+  setAnswer('Guided explanation · simulated', lastAnswer);
 }
 function renderSaved() {
   $('#saved-list').replaceChildren(); $('#saved-count').textContent = records.length;
@@ -152,9 +152,8 @@ function renderSaved() {
     empty.append(title, text, button); $('#saved-list').append(empty); return;
   }
   const query = $('#saved-search').value.trim().toLowerCase();
-  const filter = $('#saved-filter').value;
-  const matching = records.filter(record => (record.title + ' ' + record.note + ' ' + scenarios[record.scenario].title).toLowerCase().includes(query) && (filter === 'all' || (filter === 'fixed' ? record.simulated : !record.simulated)));
-  if (!matching.length) { const empty = document.createElement('p'); empty.className = 'empty-state'; empty.textContent = 'No investigations match your search. Try another title or change the status filter.'; $('#saved-list').append(empty); }
+  const matching = records.filter(record => (record.title + ' ' + record.note + ' ' + scenarios[record.scenario].title).toLowerCase().includes(query));
+  if (!matching.length) { const empty = document.createElement('p'); empty.className = 'empty-state'; empty.textContent = 'No investigations match. Try another name or note.'; $('#saved-list').append(empty); }
   matching.forEach(record => {
     const card = document.createElement('article'); card.className = 'saved-card';
     const badge = document.createElement('span'); badge.className = 'saved-badge'; badge.textContent = record.simulated ? 'Fix simulated' : 'Investigating';
@@ -162,6 +161,7 @@ function renderSaved() {
     const meta = document.createElement('p'); meta.textContent = scenarios[record.scenario].title + ' · ' + (record.simulated ? 'Fix simulated' : 'Investigating') + ' · ' + new Date(record.savedAt).toLocaleString();
     const note = document.createElement('p'); note.textContent = record.note || 'No notes added.';
     const actions = document.createElement('div'); actions.className = 'saved-actions';
+    const more = document.createElement('details'); const moreLabel = document.createElement('summary'); moreLabel.textContent = 'More actions'; more.append(moreLabel);
     for (const [label, action] of [['Reopen', () => reopen(record)], ['Export note', () => exportRecord(record)], ['Delete saved note', async () => {
       if (saving || !accountReady) return;
       const previous = records; records = records.filter(r => r.id !== record.id);
@@ -176,7 +176,8 @@ function renderSaved() {
         if (!await persist()) { records = beforeUndo; $('#saved-status').textContent = accountMode ? storageError : 'Could not restore the note to browser storage.'; return; }
         renderSaved(); $('#saved-status').textContent = 'Saved note restored. Newer investigations are kept.';
       }; $('#saved-status').append(undo);
-    }]]) { const button = document.createElement('button'); button.className = 'secondary'; button.textContent = label; button.setAttribute('aria-label', label + ': ' + record.title); button.onclick = action; actions.append(button); }
+    }]]) { const button = document.createElement('button'); button.className = label === 'Reopen' ? 'primary' : 'secondary'; button.textContent = label; button.setAttribute('aria-label', label + ': ' + record.title); button.onclick = action; (label === 'Reopen' ? actions : more).append(button); }
+    actions.append(more);
     card.append(badge, h, meta, note, actions); $('#saved-list').append(card);
   });
 }
@@ -201,7 +202,7 @@ $('#ask-form').onsubmit = event => { event.preventDefault(); ask($('#question').
 document.querySelectorAll('[data-question]').forEach(button => button.onclick = () => { $('#question').value = button.dataset.question; ask(button.dataset.question); });
 $('#preview-fix').setAttribute('aria-expanded', 'false'); $('#preview-fix').setAttribute('aria-controls', 'fix-preview');
 $('#preview-fix').onclick = () => { $('#fix-preview').hidden = !$('#fix-preview').hidden; $('#preview-fix').setAttribute('aria-expanded', String(!$('#fix-preview').hidden)); updateFlow(); };
-$('#simulate').onclick = () => { simulated = true; dirty = true; renderScenario(); setAnswer('Sample fix simulated', 'The displayed frontend, backend, and logs now show the proposed successful sample state. No code or database was executed or changed.'); lastAnswer = scenarios[scenario].fix; updateFlow(); };
+$('#simulate').onclick = () => { simulated = true; dirty = true; renderScenario(); setAnswer('Sample fix simulated', 'The example now shows a successful result. This updates the display only; it does not execute project code.'); lastAnswer = scenarios[scenario].fix; updateFlow(); };
 $('#save-form').onsubmit = async event => {
   if (saving || !accountReady) { event.preventDefault(); return; }
   event.preventDefault(); const title = $('#investigation-title').value.trim();
@@ -220,9 +221,9 @@ $('#save-form').onsubmit = async event => {
   toast(stored ? 'Investigation ' + (index === -1 ? 'saved' : 'updated') : accountMode ? 'Account save failed. Your inputs are still here.' : 'Note kept in this tab only');
 };
 function updateFlow() {
-  const current = currentRecordId && !dirty ? 'save' : simulated || !$('#fix-preview').hidden ? 'simulate' : lastAnswer ? 'explain' : 'inspect';
-  const order = ['inspect', 'explain', 'simulate', 'save'];
-  document.querySelectorAll('[data-stage]').forEach(item => { const stage = item.dataset.stage; item.classList.toggle('current', stage === current); item.classList.toggle('done', order.indexOf(stage) < order.indexOf(current)); });
+  const current = currentRecordId && !dirty ? 'save' : simulated || !$('#fix-preview').hidden || lastAnswer ? 'explain' : 'inspect';
+  const order = ['inspect', 'explain', 'save'];
+  document.querySelectorAll('[data-stage]').forEach(item => { const stage = item.dataset.stage; item.classList.toggle('current', stage === current); item.classList.toggle('done', order.indexOf(stage) < order.indexOf(current)); if (stage === current) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current'); });
 }
 let toastTimer;
 function toast(message) { clearTimeout(toastTimer); $('#toast').textContent = message; toastTimer = setTimeout(() => { $('#toast').textContent = ''; }, 4500); }
@@ -232,15 +233,8 @@ $('#open-assistant').onclick = () => {
   $('#assistant-title').scrollIntoView({block:'start',behavior:'instant'});
 };
 $('#saved-search').oninput = renderSaved;
-$('#saved-filter').onchange = renderSaved;
 for (const input of [$('#investigation-title'), $('#note')]) input.addEventListener('input', () => { dirty = true; updateFlow(); });
-$('#export-current').onclick = () => exportRecord({title: $('#investigation-title').value.trim() || scenarios[scenario].title, scenario, simulated, answer: lastAnswer, note: $('#note').value.trim(), savedAt: new Date().toISOString()});
 $('#copy-logs').onclick = async () => { try { await navigator.clipboard.writeText($('#logs').textContent); toast('Sample logs copied'); } catch { toast('Clipboard unavailable. Use Export snapshot to keep the logs context.'); } };
-const commands = $('#commands');
-$('#open-commands').onclick = () => commands.showModal();
-$('#close-commands').onclick = () => commands.close();
-document.addEventListener('keydown', event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); if (commands.open) commands.close(); else commands.showModal(); } });
-document.querySelectorAll('[data-command]').forEach(button => button.onclick = () => { commands.close(); const command = button.dataset.command; if (Object.hasOwn(scenarios, command)) { scenario = command; resetSample(); showView('workspace'); } else showView(command); });
 window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
 renderScenario();
 if (['saved', 'review'].includes(location.hash.slice(1))) showView(location.hash.slice(1));

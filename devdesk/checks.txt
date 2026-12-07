@@ -65,3 +65,14 @@ PASS — Export snapshot downloads text with frontend/backend/log context; downl
 PASS — document width equals viewport at 320px, 1280px, and 1440px; wide layout has side-by-side evidence/assistant.
 OBSERVED — Copy logs resolves and displays success; clipboard contents were not independently confirmed.
 LIMIT — sampled browser checks, not an accessibility audit or real partner feedback. No AI API or server is connected.
+
+
+December 6, 2026 — owner-directed simplification (JoshMathai with AI assistance)
+Changed: three-step black/white notebook; expanded logs/data and additional saved actions moved behind disclosures; short project article with demo sequence and six explanations. Removed command palette, decorative stack graphic, and redundant status filter. Existing record schema/storage key preserved.
+Account suite: 12 passed in 95.65s with CSRF enabled.
+JavaScript syntax, generated portfolio comparison, portfolio checks, and HTML local-link/fragment checks passed.
+Browser: local Flask app; created isolated synthetic accounts, saved an investigation, signed out/back in, and found the same title/note in account history. A second account had zero records.
+Browser: static sample saved a named note and retained it after refresh.
+Browser: 1280px desktop and 320px phone inspected. Phone selector corrected; DOM layout measured page width 320 at viewport 320. Explain this bug focused assistant-title. Optional schema example returned its guided explanation. No console errors observed during the sampled app checks.
+Peer evidence: issue #2's author reported successful retry and closed it in comment 7468949275. That actual retry covers the earlier assistant button, not this newly simplified layout or the account task.
+Limits: no public backend, no live AI, no project-code execution; sampled browser checks are not a full accessibility/security audit. Local preview uses isolated demo data; existing account storage is unchanged.
