@@ -1,3 +1,36 @@
+Portfolio final — December 7, 2026
+JoshMathai with AI assistance.
+
+REAL REVIEW VERIFIED: GitHub issue #1 is closed. jmb26243's actual retry says the
+My Role section makes Josh's contribution clear and easy to read and that the
+task went well. The reviewer closed the issue; this is not an AI-generated retry.
+https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/1#issuecomment-7468981331
+Fix: museum be3e521; portfolio role-section links aa51f64.
+The older pending statements below record the state at their original check time.
+
+EMPLOYER SOURCE: Rutgers User Support Specialist II, posting 26ST2112, original
+employer description read December 7. Responsibilities include diagnosing user
+problems, documenting resolutions, and escalating support. Its stated related
+bachelor's plus four years' experience is not treated as an entry-level fit claim.
+https://jobs.rutgers.edu/postings/283683/print_preview
+
+BROWSER: local final article inspected at 1280px and 320px; document width matched
+viewport at both. The home page fit 320px with wrapped navigation. Enter on the
+article skip link moved focus to main; Tab moved to Open my portfolio. Enter on
+home-page case-study links opened the creative and group articles. The design
+answer disclosure opened, displayed readable phone text, and closed. Viewport
+override reset. These are AI-operated checks, not a full accessibility audit.
+
+STRUCTURE: shared portfolio generation/content and local path/fragment, heading,
+ID, language/viewport, and resume PDF-signature checks passed after adding the
+final article: 10 HTML pages and 179 local targets/fragments passed.
+Commands: build_portfolio.py --check, check_portfolio.py, check_site.py, and
+git diff --check. The CI workflow repeats the structural checks.
+No application code changed; historical DevDesk and group test counts belong to
+their separate project articles. Full career reflection remains private in Canvas.
+
+--- Historical check records ---
+
 Portfolio structural checks — December 6, 2026
 DevDesk interaction/visual-check scope: devdesk/checks.txt
 
