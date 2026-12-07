@@ -33,3 +33,6 @@ dialog{color:#dbe8fc;background:linear-gradient(140deg,#17263b,#15192f);border:1
 
 /* The account-backed local app shares the same interface and visual system. */
 .account-main{max-width:900px;margin:auto;padding:55px 24px}.auth-card{max-width:600px}.auth-card h2{margin-bottom:14px}.auth-card label{margin-top:16px}.auth-card form>.primary{margin-top:18px}.inline-form{display:inline-flex;margin:0}.inline-form input[type=hidden]{display:none}.account-name{font-size:.875rem;color:#bce6fb;max-width:150px;overflow-wrap:anywhere}.account-flash{padding:15px 18px;border:1px solid #3c6d77;border-radius:8px;background:#14383a;color:#c6f6e7}.account-flash.error{border-color:#875046;background:#45242b;color:#ffd0c2}.account-mode .top-links{flex-wrap:wrap}.account-mode .command-trigger kbd{display:none}
+
+/* Peer issue #2: make the assistant easy to find before reading the service panels. */
+.assistant-entry{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:20px 0 4px}.assistant-entry>span{font-size:.8rem;color:#b9c9e3}.assistant-launch{display:inline-flex;align-items:center;gap:12px;min-height:48px}.assistant-launch>span{font-size:1.2rem}#assistant-title{scroll-margin-top:24px}#assistant-panel:focus-within{border-color:#a3dfff;box-shadow:0 0 0 2px #83baff35,0 12px 50px #171e4e2b}

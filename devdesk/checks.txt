@@ -7,7 +7,9 @@ and CSRF rejection; account-name/password updates; invalidation of other passwor
 validation; scrypt password hashing; escaped display names; cookie/header and asset boundaries.
 PASS — node --check devdesk/app.js.
 PASS — shared portfolio generator, content checker, and local-target/fragment checker.
-CI — workflow added at .github/workflows/devdesk-checks.yml. Actual run status is available
+CI PASS — account implementation 2d6fb9d: run 47706933948 completed successfully.
+https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47706933948
+Workflow .github/workflows/devdesk-checks.yml. Follow-up run status is available
 at https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/workflows/devdesk-checks.yml
 
 Local AI-operated browser checks (not real classmate observations):
@@ -21,8 +23,14 @@ PASS — static demo still saved a named investigation and showed it in Saved in
 Password changes, second-account privacy, and restart persistence were checked by automated
 tests, not by these browser interactions. No public backend deployment has been tested.
 
-LIMITS — real peer issue, observation-driven improvement, and same-reviewer retry remain
-pending. Public GitHub Pages is the static demo; run the local Python server for accounts.
+PEER — issue #2 from jmb26243 reports successful static-task use but difficulty finding
+the assistant. Added a prominent Open assistant button with direct heading focus/scroll.
+PASS — 1280px desktop and 320px phone browser checks: shortcut focused assistant-title,
+heading was visible ~24px from viewport top, and no horizontal document overflow occurred.
+PASS — keyboard Tab from the focused heading reached Why is this failing?.
+PASS — deleted a saved note, saved a newer investigation, then used Undo. Both records
+remained after refresh. Undo now merges the deleted note into current history.
+LIMITS — same-reviewer retry in #2 and real classmate account-workflow review remain pending. Public GitHub Pages is the static demo; run the local Python server for accounts.
 AI responses, sample services, and simulated fixes are not real provider calls or execution.
 No email verification/recovery, full accessibility audit, or security audit is claimed.
 

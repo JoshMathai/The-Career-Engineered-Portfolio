@@ -168,7 +168,14 @@ function renderSaved() {
       if (!await persist()) { records = previous; $('#saved-status').textContent = accountMode ? storageError : 'Could not delete from browser storage. Your note has been kept.'; return; }
       if (currentRecordId === record.id) { currentRecordId = null; dirty = true; }
       renderSaved(); $('#saved-status').replaceChildren(document.createTextNode('Saved note deleted. '));
-      const undo = document.createElement('button'); undo.className = 'secondary'; undo.textContent = 'Undo delete'; undo.onclick = async () => { if (saving) return; records = previous; if (!await persist()) { records = previous.filter(r => r.id !== record.id); $('#saved-status').textContent = accountMode ? storageError : 'Could not restore the note to browser storage.'; return; } renderSaved(); $('#saved-status').textContent = 'Saved note restored.'; }; $('#saved-status').append(undo);
+      const undo = document.createElement('button'); undo.className = 'secondary'; undo.textContent = 'Undo delete';
+      undo.onclick = async () => {
+        if (saving) return;
+        const beforeUndo = [...records];
+        if (!records.some(item => item.id === record.id)) records = [...records, record].sort((a, b) => b.savedAt.localeCompare(a.savedAt));
+        if (!await persist()) { records = beforeUndo; $('#saved-status').textContent = accountMode ? storageError : 'Could not restore the note to browser storage.'; return; }
+        renderSaved(); $('#saved-status').textContent = 'Saved note restored. Newer investigations are kept.';
+      }; $('#saved-status').append(undo);
     }]]) { const button = document.createElement('button'); button.className = 'secondary'; button.textContent = label; button.setAttribute('aria-label', label + ': ' + record.title); button.onclick = action; actions.append(button); }
     card.append(badge, h, meta, note, actions); $('#saved-list').append(card);
   });
@@ -219,6 +226,11 @@ function updateFlow() {
 }
 let toastTimer;
 function toast(message) { clearTimeout(toastTimer); $('#toast').textContent = message; toastTimer = setTimeout(() => { $('#toast').textContent = ''; }, 4500); }
+$('#open-assistant').onclick = () => {
+  showView('workspace');
+  $('#assistant-title').focus({preventScroll:true});
+  $('#assistant-title').scrollIntoView({block:'start',behavior:'instant'});
+};
 $('#saved-search').oninput = renderSaved;
 $('#saved-filter').onchange = renderSaved;
 for (const input of [$('#investigation-title'), $('#note')]) input.addEventListener('input', () => { dirty = true; updateFlow(); });

@@ -23,7 +23,7 @@
 
 <section class="handoff-section content-width" id="improve-and-hand-off" aria-labelledby="handoff-title" tabindex="-1">
   <div class="section-top"><div><p class="eyebrow">Portfolio checkpoint · December 6</p><h2 id="handoff-title">Improve and Hand Off</h2></div><p>Due Sunday, December 6, 2026, at 11:59 p.m. Eastern. Reuse this link for the December 7 or 10 final demo.</p></div>
-  <p class="handoff-status"><strong>Feedback received; change and retry pending.</strong> The portfolio, professional materials, review task, and structural checks are available. A classmate’s museum-role issue is linked below. Its response/change/retry, current team evidence, and a separate DevDesk review remain pending.</p>
+  <p class="handoff-status"><strong>Feedback received; change and retry pending.</strong> The portfolio, professional materials, review task, and structural checks are available. A classmate’s museum-role issue is linked below. Its response/change/retry, current team evidence, and the DevDesk reviewer’s retry remain pending. <a href="https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/2">DevDesk review #2</a> led to a clearer assistant button; its checks and remaining account task are in the <a href="devdesk/handoff.html#improve-and-hand-off">creative handoff</a>.</p>
   <div class="handoff-links" aria-label="Portfolio handoff evidence">
     <a href="index.html">Open the portfolio</a><a href="devdesk/">Try the creative prototype</a>
     <a href="https://github.com/JoshMathai/The-Career-Engineered-Portfolio">Portfolio repository</a>

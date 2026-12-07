@@ -60,11 +60,13 @@ The new checkpoint explicitly asks for sign-in, private history, account updates
 
 Create an account and sign in. Investigate the task-list incident, ask why it fails, preview/simulate a fix, and save a named investigation with a note. Sign out and back in, then reopen the same result. Update your display name with your current password and verify that history remains. Use a second account to check private history. Try without coaching, then swap roles.
 
-Use the [creative review issue template](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/new?template=programming-review.md). **Pending:** real classmate issue/obstacle, an improvement chosen from that observation, its change/check links, and the same reviewer's repeat of the same task. The account implementation is owner-directed, not fabricated peer feedback. The existing museum portfolio issue is separate.
+Use the [creative review issue template](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/new?template=programming-review.md). **Peer issue received:** [DevDesk review #2 from jmb26243](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/2), December 6, Chrome on an HP laptop. The reviewer completed the static task but took time to find the assistant. Added a prominent **Open assistant** button beside the opening description; it moves keyboard focus and scrolls to the assistant heading. This accepts the suggestion because the assistant should be discoverable before someone reads all four service panels. [Interface change](devdesk/index.html) · [navigation behavior](devdesk/app.js). Desktop and 320px browser checks confirmed heading focus and direct navigation; Tab continues to the first suggested question. **Pending:** the same reviewer repeats the original static task and records the outcome in #2. Their account/private-history task has not yet been observed. The account implementation is owner-directed; the museum portfolio issue remains separate.
 
 ### Checks and explanation
 
 Twelve automated tests passed locally with real CSRF protection enabled: authentication, save/sign-out/sign-in persistence, two-account ownership separation, restart persistence, account updates, password-change session invalidation, stale-save rejection, validation, escaping, and asset boundaries. Local browser checks passed registration, sign-in, investigation save, sign-out/sign-in recovery, display-name update retaining history, and the static demo save adapter. [Exact recorded checks and limits](devdesk/checks.txt) · [test source](devdesk/server/tests/test_accounts.py) · [CI workflow/results](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/workflows/devdesk-checks.yml).
+
+GitHub [account/portfolio CI run 47706933948](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47706933948) and [Pages deployment 47706931341](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47706931341) succeeded for [account implementation 2d6fb9d](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/2d6fb9d). The assistant-discovery follow-up is recorded in the check log.
 
 A small functional Strategy selects browser-local or account-backed persistence behind the same save boundary. The server determines ownership from the signed-in session and uses a version check to reject stale writes. Josh chose the concept and scope; Codex assisted implementation, scenarios, tests, and documentation. Tests verify specific behavior, not every AI-generated claim or a full security audit.
 
@@ -120,8 +122,8 @@ Publication observed December 6: DevDesk HTML/JavaScript/CSS/check output, both 
 
 - Current group project name, purpose, live app, shared repository, Josh's contribution, and supporting screenshot/code/issue/test links. Josh deferred this update.
 - Existing [portfolio review #1](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/1): jmb26243 could not find a clearly labeled “My Role” section in the museum README. Owner response/change, verification, and the real reviewer retry remain pending. This new prototype does not resolve that separate observation.
-- A real DevDesk partner review issue, an accepted change, verification, and same-task retry.
-- Final AI scope, real integration approach, backend/account/persistence work, and final tests. These are future implementation choices, not completed features.
+- [DevDesk review #2](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/2) has an assistant-discovery improvement and recorded checks in the creative handoff; the same reviewer’s retry remains pending. The account workflow still needs real classmate review.
+- Public backend hosting and any future live-AI/project integration remain unimplemented. Local accounts, owned persistence, account updates, and automated checks are implemented; follow the current creative handoff above.
 
 ## Portfolio Plan record
 
