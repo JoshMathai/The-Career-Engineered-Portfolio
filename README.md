@@ -18,7 +18,7 @@ Updated December 6, 2026 · IS218–003 · Due Sunday, December 6, 2026, 11:59 p
 
 - Kept the supplied résumé PDF, owner-supplied GitHub and LinkedIn profiles, project links, and repository links in both shared-template layouts.
 - Added an anchored handoff section containing the portfolio, repository, [actual local checks](portfolio/check-results.txt), check source, review task, and explicit issue/change/retry placeholders.
-- Featured the individual museum case study and retained the same team case study at `#group-project`. Josh deferred the team update on December 4; current team/app/repository/contribution evidence remains pending.
+- Featured the individual museum case study and retained the same team case study at `#group-project`. Josh deferred the team update on December 4; the completed Bench & Bolt contribution is now linked in the personal article below.
 - Paused Coin Dash at Josh’s request. Removed its featured case study and active-project navigation; preserved its historical research. DevDesk is now the replacement topic; see the current creative-project record below.
 - Updated the existing [review issue template](.github/ISSUE_TEMPLATE/portfolio-review.md) to collect a real task, observation, useful change and reason, verification, and same-reviewer retry. No issue or peer feedback was fabricated.
 - Retained black styling and white actions, added the review layout, and made generation replace output files atomically after an interrupted file overwrite.
@@ -32,7 +32,7 @@ Start on the portfolio home page. Find the individual museum project, explain Jo
 3. The same classmate retries the same task. Record the actual outcome and next step before closing a successful review.
 4. Replace the pending entries in the public handoff section with that real issue and its change/check links. Add current team evidence to the same case study as the team finishes.
 
-**Real review status:** [issue #1 from jmb26243](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/1) received December 5: the museum README needs a clearly labeled role section. Implemented the requested role-clarity improvement: [museum commit be3e521](https://github.com/JoshMathai/Final-Batman-Museum-Site/commit/be3e521) adds [My Role](https://github.com/JoshMathai/Final-Batman-Museum-Site/blob/main/README.md#my-role) near the top, distinguishing design/revision decisions from AI assistance. Both portfolio layouts now link directly to that section. Verified the public README contains the heading and source link; the same reviewer’s actual retry remains pending. Preparation and AI-operated checks do not count as a classmate retry.
+**Real review status:** [issue #1 from jmb26243](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/1) received December 5: the museum README needs a clearly labeled role section. Implemented the requested role-clarity improvement: [museum commit be3e521](https://github.com/JoshMathai/Final-Batman-Museum-Site/commit/be3e521) adds [My Role](https://github.com/JoshMathai/Final-Batman-Museum-Site/blob/main/README.md#my-role) near the top, distinguishing design/revision decisions from AI assistance. Both portfolio layouts now link directly to that section. Verified the public README contains the heading and source link; the same reviewer’s [actual successful retry](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/1#issuecomment-7468981331) confirms the role is clear and easy to read. They closed the issue. Preparation and AI-operated checks remain separate from that human retry.
 
 ### What I can explain
 
@@ -40,8 +40,19 @@ The site uses HTML/CSS and GitHub Pages. Both layouts come from one content temp
 
 ### Validation and limits
 
-Shared-template, portfolio-content/evidence links, and local-target checks passed on December 4; see [recorded output](portfolio/check-results.txt). Museum live-site and repository HTTP requests returned 200 on December 4; this checks reachability only. LinkedIn content has not been independently verified. Local browser checks on December 4: the direct handoff URL focused its section; Enter on the handoff navigation and Back to top focused the expected section and heading. The main layout fit 1280px and 390px viewports; the alternate layout fit 390px. The handoff changed from two columns to one at phone width. These are sampled AI-operated checks, not a full accessibility audit. Publication observed December 4: the canonical home page and both presentation pages, stylesheet, check output, and résumé returned successfully and matched the local files byte-for-byte. [Checkpoint implementation](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/28f916c) · [independent reviewer-task revision](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/2d99ce1) · [successful Pages deployment](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47419893520). The canonical home contains the `improve-and-hand-off` section target. Team contribution and the real reviewer retry remain pending. The December 6 role improvement and current checks are recorded above. Keep the full career reflection and private career details in Canvas.
+Shared-template, portfolio-content/evidence links, and local-target checks passed on December 4; see [recorded output](portfolio/check-results.txt). Museum live-site and repository HTTP requests returned 200 on December 4; this checks reachability only. LinkedIn content has not been independently verified. Local browser checks on December 4: the direct handoff URL focused its section; Enter on the handoff navigation and Back to top focused the expected section and heading. The main layout fit 1280px and 390px viewports; the alternate layout fit 390px. The handoff changed from two columns to one at phone width. These are sampled AI-operated checks, not a full accessibility audit. Publication observed December 4: the canonical home page and both presentation pages, stylesheet, check output, and résumé returned successfully and matched the local files byte-for-byte. [Checkpoint implementation](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/28f916c) · [independent reviewer-task revision](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/commit/2d99ce1) · [successful Pages deployment](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/actions/runs/47419893520). The canonical home contains the `improve-and-hand-off` section target. The team contribution and successful portfolio retry are now linked above. Historical checks retain their original dates; December 7 checks are in the check record. Keep the full career reflection and private career details in Canvas.
 
+
+## Portfolio — personal final article
+
+- [Read the portfolio project article](portfolio/project.html): audience, IT Support
+  responsibility from an original employer posting, layout choice, project and
+  professional links, real issue/change/retry, and presentation answers.
+- [Issue #1's actual retry](https://github.com/JoshMathai/The-Career-Engineered-Portfolio/issues/1#issuecomment-7468981331)
+  by jmb26243 confirms the museum My Role improvement; the issue is closed.
+- [Current portfolio checks](portfolio/check-results.txt). Keep the full career
+  reflection private in Canvas.
+- Final Website URL: https://joshmathai.github.io/The-Career-Engineered-Portfolio/portfolio/project.html
 
 ## Bench & Bolt — my Group Customer Studio final
 
