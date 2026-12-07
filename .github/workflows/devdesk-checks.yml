@@ -20,6 +20,8 @@ jobs:
           node-version: '22'
       - run: pip install -r devdesk/server/requirements-dev.txt
       - run: node --check devdesk/app.js
+      - run: node --check devdesk/demo.js
+      - run: node --test devdesk/tests/demo.test.cjs
       - run: python scripts/build_portfolio.py --check
       - run: python scripts/check_portfolio.py
       - run: python scripts/check_site.py

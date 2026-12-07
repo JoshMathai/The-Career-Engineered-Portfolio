@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>DevDesk — A simple debugging notebook</title>
-  <meta name="description" content="Understand a sample bug, try its fix, and save what you learned in a simple debugging notebook.">
-  <link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+  <title>DevDesk — Your stack, one conversation</title>
+  <meta name="description" content="A simulated VM workspace: frontend, backend, database, and logs around one chat. Ask for a change and watch the demo respond.">
+  <link rel="stylesheet" href="style.css"><script src="demo.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to workspace</a>
 <header class="topbar">
-  <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">D</span>DevDesk <span class="version">Debugging notebook</span></a>
-  <div class="top-links"><a href="project.html">About this project</a><a href="../index.html#devdesk">Portfolio</a></div>
+  <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">D</span>DevDesk <span class="version">VM playground</span></a>
+  <div class="top-links"><a href="http://127.0.0.1:5057/">Sign in · local app</a><a href="project.html">About this project</a><a href="../index.html#devdesk">Portfolio</a></div>
 </header>
 <div class="app-shell">
   <main id="main" tabindex="-1">
@@ -20,31 +20,28 @@
     </nav>
     <div id="workspace-view" class="view">
       <div class="page-heading">
-        <div><p class="label">GUIDED DEBUGGING PRACTICE</p><h1>Understand the bug.<br><span>Keep what you learned.</span></h1><p class="subtitle">Compare the clues, try a sample fix, and save your findings.</p></div>
-        <button id="open-assistant" class="primary assistant-launch" aria-controls="assistant-panel">Explain this bug <span aria-hidden="true">↗</span></button>
+        <div><p class="label">YOUR OWN LITTLE CONTROL ROOM</p><h1>Your stack.<br> <span>One conversation.</span></h1><p class="subtitle">Ask for a change. Watch the screens respond.</p></div>
+        <button id="open-assistant" class="primary assistant-launch" aria-controls="assistant-panel">Ask the demo <span aria-hidden="true">↗</span></button>
       </div>
-      <p class="demo-note">Practice examples: explanations and fixes are simulated. <a href="project.html#what-is-real">What is real?</a></p>
-      <div class="scenario-bar"><div class="scenario-field"><label for="scenario">Choose an example</label><select id="scenario"><option value="route">Task list will not load</option><option value="schema">Profile page returns an error</option></select></div><div class="incident-actions"><span id="incident-state" class="pill warning">Needs investigation</span><button id="reset" class="secondary">Start over</button></div></div>
-      <ol class="flow-strip" aria-label="Investigation progress"><li class="current" data-stage="inspect">1. Inspect</li><li data-stage="explain">2. Try a fix</li><li data-stage="save">3. Save</li></ol>
-      <div class="workspace-grid">
-        <section class="panel evidence" aria-labelledby="evidence-title">
-          <div class="panel-heading"><h2 id="evidence-title">1. Spot the mismatch</h2><span class="tag">Sample evidence</span></div>
-          <div class="panel-body"><div id="frontend-preview" class="frontend-preview"></div>
-            <div class="code-pair"><div><h3>The browser asks for</h3><pre><code id="frontend-code"></code></pre></div><div><h3>The server provides</h3><pre><code id="backend-code"></code></pre></div></div>
-            <p id="backend-description" class="small"></p>
-            <details class="extra-details"><summary>See the sample logs and data</summary><pre id="logs" aria-label="Sample application logs"></pre><button id="copy-logs" class="small-button">Copy logs</button><div class="table-scroll"><table><caption id="db-caption"></caption><thead id="db-head"></thead><tbody id="db-body"></tbody></table></div></details>
+      <p class="demo-note"><span class="live-dot" aria-hidden="true"></span> Simulated VM · scripted assistant · no real commands or AI model. <a href="project.html#what-is-real">What is real?</a></p>
+      <div class="scenario-bar"><div class="scenario-field"><label for="scenario">Practice environment</label><select id="scenario"><option value="route">Taskboard · broken API route</option><option value="schema">Profile · broken database query</option></select></div><div class="incident-actions"><span id="incident-state" class="pill warning">Needs investigation</span><button id="reset" class="secondary">Reset lab</button></div></div>
+      <div class="connection-strip" aria-label="Simulated network connections"><span>DEMO NETWORK</span><span id="link-fe-be"></span><span id="link-be-db"></span><span id="link-fe-db"></span></div>
+      <div class="vm-grid">
+        <section id="assistant-panel" class="panel assistant chat-screen" aria-labelledby="assistant-title">
+          <div class="panel-heading"><div class="screen-title"><span class="screen-icon" aria-hidden="true">✦</span><h2 id="assistant-title" tabindex="-1">Command center</h2></div><span class="tag">Demo assistant</span></div>
+          <div id="answer" class="chat-messages" role="log" aria-label="Demo conversation" aria-live="polite" aria-relevant="additions"></div>
+          <div class="chat-controls"><div class="quick-prompts"><button data-question="Fix the bug">Fix the bug</button><button data-question="Protect the database">Protect the database</button><button data-question="Run checks">Run checks</button></div>
+            <form id="ask-form"><label for="question">What should we do?</label><div class="chat-compose"><textarea id="question" rows="2" maxlength="500" placeholder="e.g. Restart the backend" required></textarea><button class="primary" type="submit" aria-label="Send command">Send ↗</button></div></form>
+            <details class="command-help"><summary>More things to try</summary><div class="quick-prompts"><button data-question="Why is this failing?">Explain the error</button><button data-question="Stop the backend">Stop backend</button><button data-question="Restart the backend">Restart backend</button><button data-question="Block backend to database">Disconnect DB</button><button data-question="Connect backend to database">Reconnect DB</button><button data-question="Add a task called Test my demo">Add a task</button><button data-question='Change the title to "Josh’s task app"'>Rename app</button></div></details>
+            <p class="small">Supported demo commands only. Changes stay inside this practice workspace.</p>
           </div>
         </section>
-        <section id="assistant-panel" class="panel assistant" aria-labelledby="assistant-title">
-          <div class="panel-heading"><h2 id="assistant-title" tabindex="-1">2. Understand the fix</h2><span class="tag">Guided explanation</span></div>
-          <div class="panel-body"><div class="quick-prompts"><button data-question="Why is this failing?">Why does it fail?</button><button data-question="What should I change?">What is the fix?</button><button data-question="How can I check it?">How do I check?</button></div>
-            <div id="answer" class="answer" role="status" aria-live="polite"><p class="label">START WITH ONE QUESTION</p><p>Choose “Why does it fail?” to compare the two routes.</p></div>
-            <div class="fix-controls"><button id="preview-fix" class="secondary">Show the change</button><div id="fix-preview" hidden><pre><code id="diff"></code></pre><p class="small">This updates the example display, not real project code.</p><button id="simulate" class="primary">Try the sample fix</button></div></div>
-            <details class="extra-details"><summary>Ask another question about this example</summary><form id="ask-form"><label for="question">Your question</label><textarea id="question" rows="2" maxlength="500" placeholder="Why does this return 404?" required></textarea><button class="secondary" type="submit">Explain sample</button></form></details>
-          </div>
-        </section>
+        <section class="panel stack-screen frontend-screen" aria-labelledby="frontend-title"><div class="panel-heading"><div class="screen-title"><span class="screen-icon" aria-hidden="true">▣</span><h2 id="frontend-title">Frontend</h2></div><span class="tag">:3000 · preview</span></div><div class="panel-body"><div class="browser-address"><span aria-hidden="true">● ● ●</span> taskboard.demo</div><div id="frontend-preview" class="frontend-preview"></div><p class="screen-caption">Browser request</p><pre><code id="frontend-code"></code></pre></div></section>
+        <section class="panel stack-screen backend-screen" aria-labelledby="backend-title"><div class="panel-heading"><div class="screen-title"><span class="screen-icon" aria-hidden="true">&gt;_</span><h2 id="backend-title">Backend</h2></div><span id="backend-state" class="tag">:5000 · running</span></div><div class="panel-body"><pre><code id="backend-code"></code></pre><p id="backend-description" class="small"></p><div class="fix-controls"><button id="preview-fix" class="secondary">Inspect sample patch</button><div id="fix-preview" hidden><pre><code id="diff"></code></pre><p class="small">A sample code change inside the demo.</p><button id="simulate" class="primary">Apply sample patch</button></div></div></div></section>
+        <section class="panel stack-screen database-screen" aria-labelledby="database-title"><div class="panel-heading"><div class="screen-title"><span class="screen-icon" aria-hidden="true">▤</span><h2 id="database-title">Database</h2></div><span class="tag">demo.db · sample</span></div><div class="panel-body"><p class="screen-caption">Data browser / mock SQLite</p><div class="table-scroll"><table><caption id="db-caption"></caption><thead id="db-head"></thead><tbody id="db-body"></tbody></table></div><p class="small">Ask “Add a task called Test my demo” to change this sample table.</p></div></section>
+        <section class="panel stack-screen logs-screen" aria-labelledby="logs-title"><div class="panel-heading"><div class="screen-title"><span class="screen-icon" aria-hidden="true">≡</span><h2 id="logs-title">Logs</h2></div><span class="tag">Simulated events</span></div><div class="panel-body"><pre id="logs" aria-label="Sample application logs"></pre><button id="copy-logs" class="small-button">Copy logs</button></div></section>
       </div>
-      <section class="panel save-panel" aria-labelledby="save-title"><div class="panel-heading"><h2 id="save-title">3. Save what you learned</h2></div><div class="panel-body"><form id="save-form" class="save-form"><div><label for="investigation-title">Investigation name</label><input id="investigation-title" maxlength="100" placeholder="Example: Task list fix" required></div><div><label for="note">Your note <span class="optional">(optional)</span></label><textarea id="note" rows="2" maxlength="2000" placeholder="What caused the bug? What did you change?"></textarea></div><div class="save-action"><button class="primary" type="submit">Save in this browser</button><p class="small" id="storage-description">Browser-local demo. Use the account app for private history.</p></div></form><p id="save-status" role="status" aria-live="polite"></p></div></section>
+      <section class="panel save-panel" aria-labelledby="save-title"><div class="panel-heading"><h2 id="save-title">Save this workspace</h2></div><div class="panel-body"><form id="save-form" class="save-form"><div><label for="investigation-title">Investigation name</label><input id="investigation-title" maxlength="100" placeholder="Example: My protected task app" required></div><div><label for="note">Your note <span class="optional">(optional)</span></label><textarea id="note" rows="2" maxlength="2000" placeholder="What did you ask? What changed?"></textarea></div><div class="save-action"><button class="primary" type="submit">Save in this browser</button><p class="small" id="storage-description">Browser-local demo. Use the account app for private history.</p></div></form><p id="save-status" role="status" aria-live="polite"></p></div></section>
     </div>
     <section id="saved-view" class="view" hidden aria-labelledby="saved-title"><p class="label">PICK UP WHERE YOU LEFT OFF</p><h2 id="saved-title" class="view-title" tabindex="-1">Saved investigations</h2><p id="saved-description" class="subtitle">Reopen the examples and notes saved in this browser.</p><div class="saved-tools"><label for="saved-search">Find an investigation</label><input type="search" id="saved-search" placeholder="Search by name or note"></div><p id="storage-warning" class="notice" hidden></p><div id="saved-list"></div><p id="saved-status" role="status" aria-live="polite"></p></section>
     <section id="review-view" class="view" hidden aria-labelledby="review-title"><p class="label">TRY IT WITHOUT A TOUR</p><h2 id="review-title" class="view-title" tabindex="-1">Review task</h2><div class="review-card"><p id="account-review-context">For sign-in and private history, run the account app using the <a href="https://github.com/JoshMathai/The-Career-Engineered-Portfolio/blob/main/devdesk/server/README.md">setup instructions</a>.</p><ol><li>Explain the task-list bug and try the sample fix.</li><li>Save an investigation. Sign out and back in, then reopen it.</li><li>Update your display name and check that a second account has separate history.</li></ol><a class="link-button" href="handoff.html#improve-and-hand-off">Review evidence and setup</a></div></section>
