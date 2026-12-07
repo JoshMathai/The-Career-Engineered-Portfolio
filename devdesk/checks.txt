@@ -1,3 +1,40 @@
+DevDesk VM playground — December 7, 2026
+JoshMathai with AI assistance.
+
+USER DIRECTION: build a simple simulated VM, separate frontend/backend/database/
+logging screens and central chat. This supersedes the earlier local-model plan.
+No model, VM, remote connection, shell executor, or host firewall was installed.
+
+PASS: node --check devdesk/app.js and node --check devdesk/demo.js.
+PASS: node --test devdesk/tests/demo.test.cjs — 6 command/state tests.
+PASS: .devdesk-venv/bin/python -m pytest devdesk/server/tests -q — 14 passed.
+Includes legacy account behavior, private workspace snapshots after restart,
+and rejection of invalid snapshots without replacing the saved record.
+
+BROWSER: inspected laptop layout at 1280px and 1440px; frontend/backend on left,
+chat in center, database/logs on right. Chat controls and four screens visible
+at the sampled laptop height after reducing header space. 320px phone layout
+stacks the screens and fits without horizontal overflow. Viewport reset after.
+
+PASS: Fix the bug changed the request from 404 to 200 and rendered two tasks.
+Protect the database blocked FE → DB while FE → BE and BE → DB stayed allowed.
+Run checks reported both actual simulated-state checks as PASS. Added a third
+task and renamed the frontend. Stopping backend caused 503; restart preserved
+the task and firewall settings. Blocking BE → DB also produced a visible 503.
+
+PASS: saved “VM workspace check” in the browser, reloaded, reopened it, and found
+the title, three tasks, firewall settings and 14 conversation messages restored.
+Account snapshot persistence, sign-out/sign-in, ownership isolation, restart,
+and invalid-state rejection are separately verified by the Python tests.
+
+LIMIT: this is a scripted, bounded simulation. Unsupported text is not executed.
+Account storage is real SQLite; displayed stack/database/firewall changes are
+mock state. Existing real peer issue #2 and its successful retry concern the
+previous assistant-entry change. This new layout still needs its own real peer
+check; automated checks do not substitute for that observation.
+
+--- Earlier dated check records ---
+
 DevDesk account version — December 6, 2026 (supersedes static-only limits below)
 
 PASS — python -m pytest devdesk/server/tests -q: 12 tests passed locally (final run: 24.29s).

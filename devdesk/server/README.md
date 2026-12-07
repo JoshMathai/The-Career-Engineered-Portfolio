@@ -1,6 +1,6 @@
 # DevDesk account app
 
-This is the account-backed version of the DevDesk classroom demo. Registration, sign-in, account-owned investigation history, sign-out, display-name updates, and password updates are real. The assistant, service panels, and fixes remain clearly labeled simulations. No AI API key is required.
+This is the account-backed version of the DevDesk classroom demo. Registration, sign-in, account-owned investigation history, sign-out, display-name updates, and password updates are real. The VM-style workspace, chat commands, service panels, firewall, and fixes are clearly labeled simulations. No AI model, API key, or VM is required. The four stack screens surround the central chat on desktop.
 
 ## Run locally
 
@@ -28,6 +28,7 @@ From the repository root:
 ```sh
 python -m pytest devdesk/server/tests -q
 node --check devdesk/app.js
+node --test devdesk/tests/demo.test.cjs
 python scripts/build_portfolio.py --check
 python scripts/check_portfolio.py
 python scripts/check_site.py
@@ -51,6 +52,27 @@ gunicorn --chdir devdesk/server --bind 0.0.0.0:$PORT 'app:create_app()'
 
 Use HTTPS. No hosting resources, paid plan, or external database have been provisioned. Do not describe a deployment with ephemeral SQLite storage as durable history. If using Render, [persistent disks require a paid service](https://render.com/docs/disks). Review hosting costs and storage before creating resources.
 
+## VM demo commands
+
+Ask in the central chat. The command interpreter changes a bounded JavaScript
+state object; it never opens a shell, runs SQL, calls an AI model, or changes a
+host firewall. Unsupported requests get an honest “not implemented” response.
+
+- `Why is this failing?` explains the current visible failure.
+- `Fix the bug` updates the sample route/query and frontend result.
+- `Protect the database` allows FE → BE and BE → DB, and blocks FE → DB.
+- `Stop the backend` / `Restart the backend` changes the service and request state.
+- `Block backend to database` / `Connect backend to database` breaks/restores the link.
+- `Add a task called "Class demo"` adds a row in the mock database.
+- `Change the title to "Josh’s app"` changes the frontend preview.
+- `Run checks` reports the request and direct-database-access results honestly.
+
+Save captures chat, tasks, title, service state, firewall rules, and bounded logs.
+The account app stores that snapshot under the signed-in owner in SQLite; the
+public sample uses browser storage. Old investigations still reopen. Reset lab
+starts fresh without deleting saved investigations. A real VM or model integration
+is future work, separate from this simulated interface.
+
 ## Partner task
 
 1. Run the app, register, and sign in.
@@ -64,4 +86,4 @@ Do not put passwords, private project logs, personal career reflection, or sensi
 
 ## AI contribution and verification
 
-Josh chose the project direction and scope. Codex assisted the interface, simulated scenarios, account implementation, tests, and documentation. Tests and browser observations are recorded separately from real peer review. Simulated assistant outputs are not live model results. Peer feedback, an observation-driven improvement, and the same reviewer's retry must be supplied by a real classmate.
+Josh chose the project direction and scope. AI assisted the interface, simulated scenarios, account implementation, tests, and documentation under JoshMathai’s direction. Tests and browser observations are recorded separately from real peer review. Simulated assistant outputs are not live model results. Peer feedback, an observation-driven improvement, and the same reviewer's retry must be supplied by a real classmate.

@@ -169,3 +169,37 @@ def test_registration_validation_and_duplicate_email(app):
     assert register(client,'ONE@example.com').status_code==400
     response=client.post('/register',data={'csrf_token':form_token(client,'/register'),'name':'Short','email':'valid@example.com','password':'short','confirm_password':'short'})
     assert response.status_code==400
+
+
+def workspace():
+    return {'frontendBackend':True,'backendDatabase':True,'frontendDatabase':False,
+            'backendRunning':True,'title':'My protected app','tasks':['Class demo'],
+            'events':['SIM FIREWALL frontend → database DENY'],
+            'messages':[{'role':'user','text':'Protect the database'},
+                        {'role':'assistant','text':'Direct frontend → database is blocked.'}]}
+
+
+def test_workspace_snapshot_is_private_and_survives_restart(app,tmp_path):
+    one=app.test_client();two=app.test_client()
+    register(one);login(one)
+    item=record('Protected VM demo');item['workspace']=workspace()
+    assert save(one,[item]).status_code==200
+    register(two,'two@example.com','Reviewer Two');login(two,'two@example.com')
+    assert two.get('/api/devdesk/records').json['records']==[]
+    one.post('/logout',data={'csrf_token':one.get('/api/devdesk/session').json['csrf']})
+    restarted=create_app({'TESTING':True,'SECRET_KEY':'unit-test-secret-not-for-deployment','DATA_DIR':tmp_path})
+    returning=restarted.test_client();login(returning)
+    assert returning.get('/api/devdesk/records').json['records']==[item]
+    assert returning.get('/devdesk/demo.js').status_code==200
+
+
+def test_invalid_workspace_rejected_without_replacing_saved_snapshot(app):
+    client=app.test_client();register(client);login(client)
+    item=record();item['workspace']=workspace();assert save(client,[item]).status_code==200
+    for invalid in [None,{},dict(workspace(),backendRunning='true'),
+                    dict(workspace(),title=''),dict(workspace(),tasks=['x'*101]),
+                    dict(workspace(),events=['x']*25),
+                    dict(workspace(),messages=[{'role':'system','text':'bad'}])]:
+        changed=copy.deepcopy(item);changed['workspace']=invalid
+        assert save(client,[changed],1).status_code==400
+    assert client.get('/api/devdesk/records').json['records']==[item]

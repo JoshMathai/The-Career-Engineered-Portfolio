@@ -65,7 +65,23 @@ Shared-template, portfolio-content/evidence links, and local-target checks passe
 - Final Website URL: https://joshmathai.github.io/The-Career-Engineered-Portfolio/bench-bolt/
   — my own portfolio article, distinct from the shared Review 2–4 links.
 
-## DevDesk — simplified final demo
+## DevDesk — current simulated VM playground
+
+JoshMathai with AI assistance. The user directed a VM-style demo with four
+separate stack screens and chat in the center. The scripted assistant can fix
+sample code, change simulated connections, apply a demo firewall policy, restart
+the sample backend, add a mock task, rename the preview, and report demo checks.
+It does not call an AI model or control a real machine. No model installation is
+needed. [Try it](devdesk/) · [Article](devdesk/project.html) · [Command setup](devdesk/server/README.md#vm-demo-commands).
+
+The saved workspace now includes chat, rules, service state, title, tasks and
+bounded logs. Existing account privacy, sign-out/sign-in and legacy saves remain.
+The public version stores locally; the Flask version stores under the account.
+The earlier real assistant-discovery review remains credited to issue #2; this
+new layout still needs its own real peer retry. Current checks are in
+[devdesk/checks.txt](devdesk/checks.txt).
+
+## DevDesk — earlier simplified demo (superseded above)
 
 JoshMathai with AI assistance. The creative app now centers on three steps:
 inspect one bug, try its sample fix, and save the investigation. Extra logs,

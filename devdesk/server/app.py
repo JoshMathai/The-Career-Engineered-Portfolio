@@ -39,7 +39,7 @@ RECORD_KEYS = {'id','title','scenario','simulated','answer','note','savedAt'}
 
 
 def valid_record(record):
-    if not isinstance(record, dict) or set(record) != RECORD_KEYS:
+    if not isinstance(record, dict) or set(record) not in (RECORD_KEYS, RECORD_KEYS | {'workspace'}):
         return False
     if not isinstance(record['id'], str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', record['id']):
         return False
@@ -50,6 +50,8 @@ def valid_record(record):
     for key, limit in [('note',2000),('answer',12000),('savedAt',50)]:
         if not isinstance(record[key], str) or len(record[key]) > limit:
             return False
+    if 'workspace' in record and not valid_workspace(record['workspace']):
+        return False
     try:
         timestamp = datetime.fromisoformat(record['savedAt'].replace('Z','+00:00'))
         if timestamp.tzinfo is None:
@@ -57,6 +59,24 @@ def valid_record(record):
     except ValueError:
         return False
     return True
+
+
+def valid_workspace(state):
+    keys = {'frontendBackend','backendDatabase','frontendDatabase','backendRunning','title','tasks','events','messages'}
+    if not isinstance(state,dict) or set(state) != keys:
+        return False
+    if any(type(state[key]) is not bool for key in ('frontendBackend','backendDatabase','frontendDatabase','backendRunning')):
+        return False
+    if not isinstance(state['title'],str) or not 1 <= len(state['title'].strip()) or len(state['title']) > 60:
+        return False
+    for key, count, length in [('tasks',10,100),('events',24,300)]:
+        values = state[key]
+        if not isinstance(values,list) or len(values) > count or any(not isinstance(v,str) or len(v)>length or (key=='tasks' and not v.strip()) for v in values):
+            return False
+    messages = state['messages']
+    return isinstance(messages,list) and len(messages)<=20 and all(
+        isinstance(m,dict) and set(m)=={'role','text'} and m['role'] in ('user','assistant')
+        and isinstance(m['text'],str) and len(m['text'])<=1300 for m in messages)
 
 
 def create_app(config=None):
@@ -235,7 +255,7 @@ def create_app(config=None):
 
     @app.get('/devdesk/<asset>')
     def assets(asset):
-        if asset not in {'app.js','style.css','checks.txt','handoff.html','project.html'}:
+        if asset not in {'app.js','demo.js','style.css','checks.txt','handoff.html','project.html'}:
             abort(404)
         return send_from_directory(ASSETS,asset)
 
