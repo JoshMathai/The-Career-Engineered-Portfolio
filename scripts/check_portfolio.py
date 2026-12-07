@@ -42,7 +42,7 @@ options = []
 for filename in ['index.html', 'portfolio-story.html']:
     parser = MainContent()
     parser.feed((root / filename).read_text())
-    assert parser.case_ids == {'devdesk', 'museum', 'group-project'}
+    assert parser.case_ids == {'crowdmeter', 'devdesk', 'museum', 'group-project'}
     assert parser.current_options == 1
     assert parser.layout_links == ['index.html#work', 'portfolio-story.html#work']
     for link in ['Mathai_Resume.pdf', 'https://github.com/JoshMathai',
@@ -58,7 +58,7 @@ for filename in ['index.html', 'portfolio-story.html']:
 assert options[0].text == options[1].text, 'Presentation options differ in main content'
 assert options[0].links == options[1].links, 'Presentation options differ in main links'
 assert (root / 'Mathai_Resume.pdf').read_bytes().startswith(b'%PDF-')
-print('PASS: A and B have identical main text and links, including DevDesk, earlier museum work, and the continuing team case study.')
+print('PASS: A and B have identical main text and links, including CrowdMeter, DevDesk, earlier museum work, and the continuing team case study.')
 print('PASS: both layout switches work as local links; one current option on each page.')
 print('PASS: current résumé, owned GitHub/LinkedIn, and portfolio repository links present.')
 print('PASS: direct handoff section, recorded checks, review issue template, and team-case link present; Coin Dash is not featured.')
